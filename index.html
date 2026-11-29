@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Psychiatric Pinpointer — Differential &amp; Criteria Tool</title>
+  <title>PinPointerX — Psychiatric Differential &amp; Criteria Tool</title>
   <!-- Tailwind CSS with class-based dark mode -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -114,18 +114,25 @@
   <header class="sticky top-0 z-50 bg-white/95 dark:bg-obsidian/95 backdrop-blur-md border-b border-slate-200 dark:border-borderdark shadow-xs">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
 
-      <!-- Left: App Logo & Title -->
+      <!-- Left: PinPointerX Pixel-Trident Psi Logo & Title -->
       <div class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-sm shrink-0 border border-sky-400/30">
+          <!-- Pixel-Trident Psi (Ψ) SVG Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="7" y="1" width="2" height="14" />
+            <rect x="2" y="2" width="2" height="6" />
+            <rect x="12" y="2" width="2" height="6" />
+            <rect x="3" y="7" width="10" height="2" />
+            <rect x="5" y="13" width="6" height="2" />
+            <rect x="1" y="2" width="1" height="2" />
+            <rect x="14" y="2" width="1" height="2" />
           </svg>
         </div>
         <div class="leading-tight truncate">
-          <h1 class="text-sm sm:text-[15px] font-bold tracking-tight text-slate-900 dark:text-white truncate">
-            Psychiatric Pinpointer
+          <h1 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+            PinPointer<span class="text-sky-500">X</span>
           </h1>
-          <p class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400 th-sub truncate">
+          <p class="hidden xl:block text-[11px] text-slate-500 dark:text-slate-400 th-sub truncate">
             เครื่องมือคัดกรองอาการและเกณฑ์วินิจฉัยทางจิตเวช
           </p>
         </div>
@@ -133,6 +140,25 @@
 
       <!-- Right: Compact Controls Row -->
       <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scroll py-1">
+
+        <!-- Clinical Tools Quick-Launch: Differential Flowcharts -->
+        <button id="btn-open-flowcharts" type="button" title="Interactive Differential Flowcharts (Psychosis & Somatic)"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-sky-500/35 bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-semibold transition shrink-0 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+          <span>Flowcharts</span>
+        </button>
+
+        <!-- Clinical Tools Quick-Launch: Intoxication vs Withdrawal Switcher -->
+        <button id="btn-open-tox" type="button" title="Intoxication vs. Withdrawal Quick-Switcher (9 Substances)"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-purple-500/35 bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 text-xs font-semibold transition shrink-0 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+          <span class="hidden md:inline">Tox / Withdrawal</span>
+          <span class="md:hidden">Tox</span>
+        </button>
 
         <!-- Moved TH Subtitles Toggle Pill Switch -->
         <button id="btn-th-toggle" type="button" role="switch" aria-checked="true" title="Toggle Thai Subtitles"
@@ -146,14 +172,14 @@
         <!-- Sample Case Dropdown (6 Clinical Vignettes) -->
         <div class="relative shrink-0">
           <select id="sample-case-select" aria-label="Load Sample Case"
-            class="appearance-none bg-slate-100 dark:bg-panel hover:bg-slate-200 dark:hover:bg-elevated border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-medium rounded-lg pl-2.5 pr-7 py-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500 transition max-w-[155px] sm:max-w-[200px]">
+            class="appearance-none bg-slate-100 dark:bg-panel hover:bg-slate-200 dark:hover:bg-elevated border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-medium rounded-lg pl-2.5 pr-7 py-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500 transition max-w-[140px] sm:max-w-[185px]">
             <option value="">Sample Cases...</option>
-            <option value="case_panic">1. Panic + Agoraphobia</option>
-            <option value="case_mdd_suicide">2. MDD + Suicide vs Grief</option>
-            <option value="case_schizoaffective">3. Schizoaffective vs Schiz</option>
-            <option value="case_bulimia">4. Bulimia Nervosa</option>
-            <option value="case_narcolepsy">5. Narcolepsy + Cataplexy</option>
-            <option value="case_alcohol_wd">6. Alcohol Use + Withdrawal</option>
+            <option value="case_mdd_suicide">1. MDD + Suicidality</option>
+            <option value="case_panic">2. Panic + Agoraphobia</option>
+            <option value="case_bipolar1">3. Bipolar I Mania</option>
+            <option value="case_schizoaffective">4. Schiz vs Schizoaffective</option>
+            <option value="case_bulimia">5. Bulimia Nervosa</option>
+            <option value="case_alcohol_wd">6. Alcohol Use Disorder</option>
           </select>
           <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-slate-400">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -161,6 +187,24 @@
             </svg>
           </div>
         </div>
+
+        <!-- Structured Case Formulation Export Button -->
+        <button id="btn-export" type="button" title="Export Structured Case Formulation"
+          class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg shadow-xs transition shrink-0 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="hidden sm:inline">Formulation</span>
+        </button>
+
+        <!-- PDF Path Settings Gear Button -->
+        <button id="btn-pdf-settings" type="button" title="Configure PDF Source Path (source/assets.pdf)" aria-label="PDF Path Settings"
+          class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-panel hover:bg-slate-200 dark:hover:bg-elevated text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
 
         <!-- Dark / Light Theme Toggle -->
         <button id="btn-theme-toggle" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Theme"
@@ -173,15 +217,6 @@
           <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
-        </button>
-
-        <!-- Export Summary Button -->
-        <button id="btn-export" type="button"
-          class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg shadow-xs transition shrink-0 cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span class="hidden sm:inline">Export</span>
         </button>
 
         <!-- Reset Button -->
@@ -239,7 +274,13 @@
             </ul>
           </div>
           <div class="bg-rose-900/40 border border-rose-500/30 rounded-lg p-2.5">
-            <div class="font-bold text-amber-300 mb-1">Intervention &amp; Monitoring</div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-amber-300">Intervention &amp; Monitoring</span>
+              <button type="button" data-pdf-page="78" data-pdf-title="Suicide Safety &amp; Intervention Protocol"
+                class="pdf-open-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-500/30 hover:bg-rose-500/50 border border-rose-400/40 text-[10px] font-bold text-rose-100 transition cursor-pointer">
+                📄 p. 78
+              </button>
+            </div>
             <ul class="space-y-0.5 text-rose-100/90 list-disc list-inside text-[11px]">
               <li>Antidepressants; consider ECT for severe/acute risk</li>
               <li><strong>Critical:</strong> Maintain close monitoring for at least <strong>3 months</strong> post-attempt</li>
@@ -270,12 +311,12 @@
               class="w-full appearance-none bg-slate-50 dark:bg-obsidian border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs sm:text-[13px] font-medium rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition cursor-pointer">
               <option value="none">Unspecified / ไม่ระบุ</option>
               <option value="lt_1d">&lt; 1 day</option>
-              <option value="1d_1m">≥ 1 day to &lt; 1 month (Brief Psychotic)</option>
-              <option value="gte_4d">≥ 4 days (Hypomania)</option>
-              <option value="gte_1w">≥ 1 week (Mania)</option>
-              <option value="gte_2w">≥ 2 weeks (MDD)</option>
-              <option value="1m_6m">≥ 1 month to &lt; 6 months (Schizophreniform / Delusional / PTSD)</option>
-              <option value="gte_3m">≥ 3 months (Insomnia / RLS / Bulimia / Narcolepsy)</option>
+              <option value="1d_3d">1–3 days (Brief Psychotic / Acute)</option>
+              <option value="4d_6d">4–6 days (Hypomania ≥ 4 days)</option>
+              <option value="1w_2w">1–2 weeks (Mania ≥ 1 week)</option>
+              <option value="2w_1m">2 weeks – &lt; 1 month (MDD ≥ 2 wks / Brief Psychotic)</option>
+              <option value="1m_3m">1–3 months (Schizophreniform / Delusional / PTSD)</option>
+              <option value="3m_6m">3–6 months (Insomnia / RLS / Bulimia / Narcolepsy)</option>
               <option value="gte_6m">≥ 6 months (Schizophrenia / GAD / Gender Dysphoria / Paraphilia)</option>
               <option value="past_12m">Within 12 months (Substance Use Disorder)</option>
               <option value="adolescence">Enduring since adolescence/early adulthood (Personality Disorders)</option>
@@ -297,10 +338,10 @@
             <select id="frequency-select"
               class="w-full appearance-none bg-slate-50 dark:bg-obsidian border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs sm:text-[13px] font-medium rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition cursor-pointer">
               <option value="none">Unspecified / ไม่ระบุ</option>
-              <option value="gte_1wk">≥ 1x / week (Bulimia)</option>
+              <option value="occasional">Occasional / &lt; 1x per week (or Cataplexy 2–3x/mo)</option>
+              <option value="gte_1wk">≥ 1x / week (Bulimia Nervosa)</option>
               <option value="gte_3wk">≥ 3x / week (Insomnia / RLS / Narcolepsy)</option>
-              <option value="cataplexy_mo">2–3x / month (Cataplexy)</option>
-              <option value="daily">Nearly every day / Persistent</option>
+              <option value="daily">Daily / Nearly every day</option>
             </select>
             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -436,9 +477,14 @@
             </button>
           </div>
 
-          <!-- Ranked Disorder Cards -->
-          <div id="results-list" class="p-3.5 space-y-2.5 overflow-y-auto custom-scroll flex-1">
-            <!-- Populated by JS -->
+          <!-- Ranked Disorder Cards + Look-Alike Alerts -->
+          <div id="results-scroll-area" class="p-3.5 space-y-3 overflow-y-auto custom-scroll flex-1">
+            <!-- Dynamic High-Overlap "Look-Alike" Alerts Container -->
+            <div id="lookalike-alerts-container" class="hidden space-y-2"></div>
+            <!-- Ranked Disorder Cards -->
+            <div id="results-list" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
           </div>
 
           <!-- Subtle Clinical Disclaimer Footer -->
@@ -529,8 +575,8 @@
     <div class="bg-white dark:bg-panel rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-borderdark flex items-center justify-between bg-slate-50 dark:bg-elevated">
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Clinical Case Summary Export</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 th-sub">สรุปรายงานการคัดกรองอาการและเกณฑ์วินิจฉัยเบื้องต้น</p>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Structured Case Formulation Export</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 th-sub">สรุปรายงานการคัดกรองอาการ การแยกโรค และแนวทางประเมินต่อ</p>
         </div>
         <button id="btn-close-export-modal" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700/60 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -554,15 +600,196 @@
             .MD
           </button>
           <button id="btn-print-summary" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
-            Print
+            Print Formulation
           </button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- =========================================================================
+       8. INTERACTIVE DIFFERENTIAL FLOWCHARTS MODAL (WIZARDS A & B)
+       ========================================================================= -->
+  <div id="flowcharts-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white dark:bg-panel rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-borderdark flex items-center justify-between bg-slate-50 dark:bg-elevated">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Interactive Differential Flowcharts</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 th-sub">แผนภูมิช่วยแยกโรคทีละขั้นตอน (Psychotic Spectrum &amp; Somatic Matrix)</p>
+        </div>
+        <button id="btn-close-flowcharts" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Wizard Switcher Tabs -->
+      <div class="px-5 pt-3 pb-2 bg-slate-50/70 dark:bg-obsidian/50 border-b border-slate-200 dark:border-borderdark flex items-center gap-2">
+        <button id="tab-wiz-psychosis" type="button" data-wiz="psychosis"
+          class="wiz-tab flex-1 text-xs font-semibold py-2 px-3 rounded-lg border transition cursor-pointer">
+          Wizard A: Psychotic Spectrum Triage (p. 151)
+        </button>
+        <button id="tab-wiz-somatic" type="button" data-wiz="somatic"
+          class="wiz-tab flex-1 text-xs font-semibold py-2 px-3 rounded-lg border transition cursor-pointer">
+          Wizard B: Somatic / Factitious / Malingering (p. 100)
+        </button>
+      </div>
+
+      <!-- Wizard Content -->
+      <div id="flowchart-body" class="p-5 overflow-y-auto custom-scroll flex-1 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 dark:bg-elevated border-t border-slate-200 dark:border-borderdark flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="btn-wiz-back" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer">
+            ← Back
+          </button>
+          <button id="btn-wiz-reset" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+            Reset Wizard
+          </button>
+        </div>
+        <button id="btn-wiz-pdf" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">
+          📄 Open Source Diagram
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       9. INTOXICATION VS. WITHDRAWAL QUICK-SWITCHER MODAL (9 SUBSTANCES)
+       ========================================================================= -->
+  <div id="tox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white dark:bg-panel rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-borderdark flex items-center justify-between bg-slate-50 dark:bg-elevated">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Intoxication vs. Withdrawal Quick-Switcher</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 th-sub">เปรียบเทียบอาการมึนเมา อาการถอนยา และกลุ่มอาการทางจิตเวชจากสารเสพติด 9 กลุ่ม (pp. 220–229)</p>
+        </div>
+        <button id="btn-close-tox" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Substance Selector Pills -->
+      <div id="tox-substance-tabs" class="px-5 py-3 bg-slate-50/70 dark:bg-obsidian/50 border-b border-slate-200 dark:border-borderdark flex items-center gap-1.5 overflow-x-auto custom-scroll">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Substance Detail Body -->
+      <div id="tox-modal-body" class="p-5 overflow-y-auto custom-scroll flex-1 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 dark:bg-elevated border-t border-slate-200 dark:border-borderdark flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" data-pdf-page="220" data-pdf-title="Substance-Induced Mental Disorders Matrix"
+            class="pdf-open-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 transition cursor-pointer">
+            📄 Matrix (p. 220)
+          </button>
+          <button type="button" data-pdf-page="229" data-pdf-title="Detoxification &amp; Rehabilitation"
+            class="pdf-open-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
+            📄 Detox &amp; Rehab (p. 229)
+          </button>
+        </div>
+        <button id="btn-close-tox-footer" type="button" class="bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       10. PDF REFERENCE VIEWER MODAL (source/assets.pdf#page=XX)
+       ========================================================================= -->
+  <div id="pdf-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-xs p-2 sm:p-4">
+    <div class="bg-white dark:bg-panel rounded-2xl shadow-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-borderdark flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-elevated">
+        <div class="min-w-0">
+          <h3 id="pdf-modal-title" class="text-sm font-bold text-slate-900 dark:text-white truncate">PDF Source Reference</h3>
+          <p id="pdf-modal-path" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-pdf-prev" type="button" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            −1
+          </button>
+          <div class="flex items-center gap-1 bg-white dark:bg-obsidian border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1">
+            <span class="text-[11px] text-slate-400">p.</span>
+            <input id="pdf-page-input" type="number" min="1" max="229" value="1"
+              class="w-12 bg-transparent text-xs font-bold text-center text-slate-900 dark:text-white focus:outline-none" />
+          </div>
+          <button id="btn-pdf-next" type="button" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            +1
+          </button>
+          <a id="btn-pdf-newtab" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">
+            Open in New Tab ↗
+          </a>
+          <button id="btn-close-pdf-modal" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700/60 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Path Helper Banner -->
+      <div class="px-4 py-2 bg-sky-500/10 border-b border-sky-500/20 text-[11px] text-sky-800 dark:text-sky-200 flex flex-wrap items-center justify-between gap-2">
+        <span>
+          Place your curriculum PDF at <code id="pdf-tip-path" class="font-mono font-bold px-1 py-0.5 rounded bg-sky-500/15">source/assets.pdf</code> relative to this HTML file. If your browser blocks local iframes, click <strong>Open in New Tab</strong>.
+        </span>
+        <button id="btn-pdf-viewer-change-path" type="button" class="underline font-semibold hover:text-sky-500 cursor-pointer">
+          Change PDF Path
+        </button>
+      </div>
+
+      <div class="flex-1 bg-slate-900 relative">
+        <iframe id="pdf-iframe" title="Curriculum PDF Viewer" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       11. PDF PATH SETTINGS MODAL (Zero prompt() dialogs)
+       ========================================================================= -->
+  <div id="pdf-settings-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-panel rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-700">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-borderdark flex items-center justify-between bg-slate-50 dark:bg-elevated">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">PDF Source File Path</h3>
+        <button id="btn-close-pdf-settings" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          All diagnostic badges, look-alike alerts, flowcharts, and toxicology tables link directly to this PDF using <code class="font-mono text-sky-500">#page=XX</code> anchors.
+        </p>
+        <div>
+          <label for="pdf-path-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Relative Path or URL
+          </label>
+          <input id="pdf-path-input" type="text" value="source/assets.pdf" placeholder="source/assets.pdf"
+            class="w-full px-3 py-2 text-xs font-mono bg-slate-50 dark:bg-obsidian border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 dark:bg-elevated border-t border-slate-200 dark:border-borderdark flex items-center justify-between">
+        <button id="btn-pdf-path-default" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+          Reset Default
+        </button>
+        <button id="btn-pdf-path-save" type="button" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition cursor-pointer">
+          Save Path
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold px-4 py-2 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold px-4 py-2 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
     /**
@@ -573,12 +800,12 @@
     const DURATION_LABELS = {
       none: 'Unspecified',
       lt_1d: '< 1 day',
-      '1d_1m': '≥ 1 day to < 1 month (Brief Psychotic)',
-      gte_4d: '≥ 4 days (Hypomania)',
-      gte_1w: '≥ 1 week (Mania)',
-      gte_2w: '≥ 2 weeks (MDD)',
-      '1m_6m': '≥ 1 month to < 6 months (Schizophreniform / Delusional / PTSD)',
-      gte_3m: '≥ 3 months (Insomnia / RLS / Bulimia / Narcolepsy)',
+      '1d_3d': '1–3 days (Brief Psychotic / Acute)',
+      '4d_6d': '4–6 days (Hypomania ≥ 4 days)',
+      '1w_2w': '1–2 weeks (Mania ≥ 1 week)',
+      '2w_1m': '2 weeks – < 1 month (MDD ≥ 2 wks / Brief Psychotic)',
+      '1m_3m': '1–3 months (Schizophreniform / Delusional / PTSD)',
+      '3m_6m': '3–6 months (Insomnia / RLS / Bulimia / Narcolepsy)',
       gte_6m: '≥ 6 months (Schizophrenia / GAD / Gender Dysphoria / Paraphilia)',
       past_12m: 'Within 12 months (Substance Use Disorder)',
       adolescence: 'Enduring since adolescence/early adulthood (Personality Disorders)'
@@ -586,187 +813,186 @@
 
     const FREQUENCY_LABELS = {
       none: 'Unspecified',
-      gte_1wk: '≥ 1x / week (Bulimia)',
+      occasional: 'Occasional / < 1x per week (or Cataplexy 2–3x/mo)',
+      gte_1wk: '≥ 1x / week (Bulimia Nervosa)',
       gte_3wk: '≥ 3x / week (Insomnia / RLS / Narcolepsy)',
-      cataplexy_mo: '2–3x / month (Cataplexy)',
-      daily: 'Nearly every day / Persistent'
+      daily: 'Daily / Nearly every day'
     };
 
     const CLINICAL_FLAGS = [
-      { id: 'flag_conduct_15', label: 'Conduct Disorder before age 15', sub: 'ประวัติละเมิดกฎ/ก้าวร้าวก่อนอายุ 15 ปี' },
-      { id: 'flag_psychosis_2w_no_mood', label: '≥ 2 wks psychosis WITHOUT mood', sub: 'อาการโรคจิตอย่างเดียว ≥ 2 สัปดาห์' },
-      { id: 'flag_bereavement', label: 'Recent bereavement (< 2 months)', sub: 'สูญเสียบุคคลอันเป็นที่รัก (< 2 เดือน)' },
-      { id: 'flag_substance_med', label: 'Substance / med / medical cause', sub: 'เกิดจากสารเสพติด ยา หรือโรคทางกาย' },
-      { id: 'flag_factitious', label: 'Intentional: Sick role (Factitious)', sub: 'แกล้งป่วยเพื่อรับบทบาทผู้ป่วย' },
-      { id: 'flag_malingering', label: 'Intentional: External gain (Malingering)', sub: 'แสร้งป่วยเพื่อผลประโยชน์ภายนอก' },
-      { id: 'flag_low_bmi', label: 'Significantly low BMI (< 17.5)', sub: 'น้ำหนักตัวต่ำกว่าเกณฑ์ชัดเจน' },
-      { id: 'flag_pe_1min', label: 'Ejaculation within 1 minute', sub: 'หลั่งเร็วภายใน 1 นาทีหลังสอดใส่' }
+      { id: 'flag_substance_med', label: 'Substance / Medical Cause (< 1 mo)', sub: 'เกิดจากสารเสพติด ยา หรือโรคทางกาย' },
+      { id: 'flag_bereavement', label: 'Recent Bereavement (< 2 mo)', sub: 'เพิ่งสูญเสียบุคคลอันเป็นที่รักไม่เกิน 2 เดือน' },
+      { id: 'flag_psychosis_2w_no_mood', label: '≥ 2 wks Psychosis WITHOUT Mood', sub: 'มีอาการโรคจิตอย่างเดียว ≥ 2 สัปดาห์' },
+      { id: 'flag_conduct_15', label: 'Conduct Disorder < Age 15', sub: 'มีประวัติละเมิดกฎ/ก้าวร้าวก่อนอายุ 15 ปี' },
+      { id: 'flag_factitious', label: 'Voluntary Falsification (Sick Role)', sub: 'แกล้งป่วยเพื่อบทบาทผู้ป่วย (ไม่หวังผลตอบแทน)' },
+      { id: 'flag_malingering', label: 'Voluntary Feigning (External Gain)', sub: 'แสร้งป่วยเพื่อผลประโยชน์/หลีกเลี่ยงหน้าที่' },
+      { id: 'flag_low_bmi', label: 'Significantly Low BMI (< 18.5)', sub: 'น้ำหนักตัวต่ำกว่าเกณฑ์ปกติอย่างมีนัยสำคัญ' },
+      { id: 'flag_pe_1min', label: 'Ejaculation ≤ 1 Min Penetration', sub: 'หลั่งเร็วภายใน ~1 นาทีหลังสอดใส่' }
     ];
 
     const CATEGORIES = [
       { id: 'all', en: 'All', th: 'ทั้งหมด' },
       { id: 'selected', en: 'Selected Only', th: 'ที่เลือกไว้' },
-      { id: 'symptomatology', en: 'Core Symptomatology', th: 'อาการพื้นฐาน' },
-      { id: 'anxiety', en: 'Anxiety & Trauma', th: 'วิตกกังวล/วิกฤติ' },
-      { id: 'mood', en: 'Mood & Suicide', th: 'อารมณ์/ฆ่าตัวตาย' },
-      { id: 'psychosis', en: 'Psychosis', th: 'โรคจิต/จิตเภท' },
+      { id: 'symptomatology', en: 'Cognition & Core', th: 'สติ ความจำ สติปัญญา' },
+      { id: 'anxiety', en: 'Anxiety, OCD & Trauma', th: 'วิตกกังวล ย้ำคิด วิกฤติ' },
+      { id: 'mood', en: 'Mood & Suicide', th: 'อารมณ์และการฆ่าตัวตาย' },
+      { id: 'psychosis', en: 'Psychosis', th: 'ภาวะโรคจิตและจิตเภท' },
       { id: 'somatic', en: 'Somatic', th: 'อาการทางกาย' },
       { id: 'personality', en: 'Personality', th: 'บุคลิกภาพผิดปกติ' },
       { id: 'dissociative', en: 'Dissociative', th: 'ความแตกแยกทางจิต' },
       { id: 'eating', en: 'Eating', th: 'การรับประทานอาหาร' },
       { id: 'sleep', en: 'Sleep-Wake', th: 'การนอนหลับ' },
-      { id: 'substance', en: 'Substance', th: 'สารเสพติด' },
-      { id: 'gender_sexual', en: 'Gender & Sexual', th: 'เพศสภาพ/ทางเพศ' }
+      { id: 'substance', en: 'Substance Use', th: 'สารเสพติด' },
+      { id: 'gender_sexual', en: 'Gender & Sexual', th: 'เพศสภาพและเพศสัมพันธ์' }
     ];
 
     const SUICIDE_SYMPTOM_IDS = ['suicidal_ideation', 'suicidal_plan', 'suicide_attempt'];
 
     /**
      * ============================================================================
-     * 2. COMPREHENSIVE BILINGUAL SYMPTOM CATALOG (10 CURRICULUM DOMAINS)
+     * 2. BILINGUAL SYMPTOM CATALOG (ALL 10 CURRICULUM DOMAINS)
      * ============================================================================
      */
     const SYMPTOMS = [
-      // --- 1. CORE SYMPTOMATOLOGY ---
-      { id: 'acute_confusion_delirium', cat: 'symptomatology', en: 'Acute confusion, disorientation (person/place/time) & fluctuating consciousness', th: 'สับสน มึนงง เสียการรับรู้บุคคล เวลา สถานที่ (Delirium)' },
-      { id: 'organic_memory_decline', cat: 'symptomatology', en: 'Progressive memory loss (anterograde/retrograde) or cognitive decline', th: 'ความจำเสื่อมถอยจากพยาธิสภาพสมอง (Organic Amnesia / Dementia)' },
-      { id: 'intellectual_deficit_18', cat: 'symptomatology', en: 'Subnormal intellectual & adaptive functioning with onset before age 18', th: 'เชาวน์ปัญญาบกพร่องต่ำกว่าเกณฑ์มาตรฐานก่อนอายุ 18 ปี' },
-      { id: 'psychomotor_tics_mannerisms', cat: 'symptomatology', en: 'Psychomotor abnormalities (mannerisms, stereotypy, tics, echolalia/echopraxia)', th: 'ความผิดปกติของการเคลื่อนไหว (เคลื่อนไหวซ้ำๆ กระตุก พูด/ทำเลียนแบบ)' },
+      // Cognition & Core Symptomatology
+      { id: 'acute_confusion_delirium', cat: 'symptomatology', en: 'Acute confusion, disorientation, or fluctuating consciousness (Delirium)', th: 'สับสน หลงเวลา/สถานที่/บุคคล สติสัมปชัญญะเปลี่ยนแปลงเร็ว' },
+      { id: 'organic_memory_decline', cat: 'symptomatology', en: 'Progressive organic memory loss (Anterograde/Retrograde/Dementia)', th: 'ความจำเสื่อมถอยจากสมอง (สมองเสื่อม/อุบัติเหตุทางสมอง)' },
+      { id: 'intellectual_deficit_18', cat: 'symptomatology', en: 'Intellectual & adaptive functioning deficit before age 18', th: 'เชาวน์ปัญญาบกพร่องต่ำกว่าเกณฑ์มาตรฐานก่อนอายุ 18 ปี' },
 
-      // --- 2. ANXIETY, OCD, TRAUMA & ADJUSTMENT ---
-      { id: 'excessive_worry', cat: 'anxiety', en: 'Excessive daily worry & difficulty controlling anxiety', th: 'กังวลเกี่ยวกับกิจกรรมประจำวันมากผิดปกติและควบคุมยาก' },
-      { id: 'restlessness', cat: 'anxiety', en: 'Restlessness / feeling keyed up or irritable', th: 'กระสับกระส่าย อยู่ไม่สุข หงุดหงิดง่าย' },
-      { id: 'muscle_tension', cat: 'anxiety', en: 'Muscle tension, aches, soreness, or twitching', th: 'กล้ามเนื้อตึงตัว ปวดเมื่อย หรือกระตุก' },
-      { id: 'autonomic_arousal', cat: 'anxiety', en: 'Autonomic hyperarousal (palpitations, sweating, trembling, shortness of breath, nausea)', th: 'อาการระบบประสาทอัตโนมัติ (ใจสั่น เหงื่อออก มือสั่น หายใจไม่อิ่ม คลื่นไส้)' },
-      { id: 'panic_attacks', cat: 'anxiety', en: 'Unexpected recurrent panic attacks (sudden surge of intense fear)', th: 'อาการแพนิคฉับพลันซ้ำๆ (กลัวรุนแรงทันทีทันใด)' },
-      { id: 'fear_dying_control', cat: 'anxiety', en: 'Fear of dying, losing control, chest pain, or dizziness during attack', th: 'รู้สึกเหมือนกำลังจะตาย สูญเสียการควบคุม เจ็บหน้าอก หน้ามืด' },
-      { id: 'agoraphobia_avoidance', cat: 'anxiety', en: 'Worry about future attacks & avoidance of open/crowded/inescapable places (Agoraphobia)', th: 'กังวลแพนิคซ้ำและหลีกเลี่ยงสถานที่ที่หนีลำบากหรือขอความช่วยเหลือไม่ได้' },
-      { id: 'specific_fear', cat: 'anxiety', en: 'Intense irrational fear/avoidance of specific object or situation (animals, blood/needles, heights, enclosed spaces)', th: 'กลัวและหลีกเลี่ยงสิ่งเฉพาะเจาะจงอย่างไม่สมเหตุสมผล (สัตว์ เข็ม/เลือด ที่สูง ที่แคบ)' },
-      { id: 'social_scrutiny_fear', cat: 'anxiety', en: 'Marked fear of social scrutiny, embarrassment, or humiliation', th: 'กลัวการถูกจ้องมอง ประเมิน หรือทำสิ่งน่าอับอายในสังคม' },
-      { id: 'obsessions', cat: 'anxiety', en: 'Recurrent intrusive, unwanted thoughts/urges/images (Obsessions)', th: 'ความคิดย้ำคิดที่ผุดขึ้นมาซ้ำๆ ไร้สาระแต่ขัดขืนไม่ได้' },
-      { id: 'compulsions', cat: 'anxiety', en: 'Repetitive behaviors/mental rituals to relieve anxiety (washing, checking, symmetry)', th: 'พฤติกรรมย้ำทำเพื่อลดกังวล (ล้างมือ เช็คซ้ำ จัดเรียงสมมาตร)' },
-      { id: 'hoarding_behavior', cat: 'anxiety', en: 'Persistent difficulty discarding possessions resulting in clutter (Hoarding)', th: 'เก็บสะสมสิ่งของจำนวนมากและทิ้งไม่ได้จนกระทบการใช้ชีวิต' },
-      { id: 'stressor_maladjustment', cat: 'anxiety', en: 'Emotional/behavioral distress following an identifiable life stressor', th: 'ปรับตัวไม่ได้ต่อสถานการณ์เครียดจนกระทบการทำงานหรือสังคม' },
-      { id: 'trauma_exposure', cat: 'anxiety', en: 'Exposure to severe life-threatening trauma, violence, disaster, or abuse', th: 'เผชิญเหตุการณ์สะเทือนใจรุนแรง ภยันตราย หรือภาวะวิกฤติ' },
-      { id: 'flashbacks_nightmares', cat: 'anxiety', en: 'Intrusive trauma flashbacks, vivid images, or trauma nightmares', th: 'ภาพเหตุการณ์ย้อนกลับ (Flashbacks) หรือฝันร้ายเกี่ยวกับเหตุการณ์' },
-      { id: 'trauma_avoidance_numbing', cat: 'anxiety', en: 'Avoidance of trauma cues, emotional numbing, hypervigilance, or self-blame', th: 'หลีกเลี่ยงสิ่งกระตุ้น อารมณ์ด้านชา ระแวดระวัง หรือกล่าวโทษตนเอง' },
+      // Anxiety, OCD, Trauma & Adjustment
+      { id: 'excessive_worry', cat: 'anxiety', en: 'Excessive, hard-to-control worry about daily activities', th: 'วิตกกังวลเกี่ยวกับกิจกรรมประจำวันมากผิดปกติ ควบคุมยาก' },
+      { id: 'restlessness', cat: 'anxiety', en: 'Restlessness, feeling keyed up, or irritability', th: 'กระสับกระส่าย หงุดหงิดง่าย อยู่ไม่สุข' },
+      { id: 'muscle_tension', cat: 'anxiety', en: 'Muscle tension, aches, or twitching', th: 'กล้ามเนื้อตึงเกร็ง ปวดเมื่อย หรือกระตุก' },
+      { id: 'autonomic_arousal', cat: 'anxiety', en: 'Autonomic arousal (palpitations, sweating, trembling, dyspnea, nausea)', th: 'ระบบประสาทอัตโนมัติตื่นตัว (ใจสั่น เหงื่อออก ตัวสั่น หายใจไม่อิ่ม คลื่นไส้)' },
+      { id: 'panic_attacks', cat: 'anxiety', en: 'Unexpected sudden surges of intense fear (Panic attacks)', th: 'เกิดอาการแพนิค/กลัวอย่างรุนแรงทันทีทันใด' },
+      { id: 'fear_dying_control', cat: 'anxiety', en: 'Fear of losing control, going crazy, or dying during attack', th: 'กลัวควบคุมตนเองไม่ได้ หรือรู้สึกเหมือนกำลังจะตาย' },
+      { id: 'agoraphobia_avoidance', cat: 'anxiety', en: 'Avoidance of open/crowded places where escape seems difficult', th: 'หลีกเลี่ยงที่โล่ง/ที่ชุมชนเพราะกลัวหนีหรือขอความช่วยเหลือไม่ได้' },
+      { id: 'specific_fear', cat: 'anxiety', en: 'Irrational intense fear/avoidance of specific object or situation', th: 'กลัวและหลีกเลี่ยงสิ่งเฉพาะเจาะจงอย่างไม่สมเหตุสมผล (สัตว์ ความสูง เลือด เข็ม)' },
+      { id: 'social_scrutiny_fear', cat: 'anxiety', en: 'Intense fear of social scrutiny, judgment, or humiliation', th: 'กลัวการถูกจ้องมอง ตัดสิน หรือทำสิ่งน่าอับอายในสังคม' },
+      { id: 'obsessions', cat: 'anxiety', en: 'Recurrent, intrusive, distressing thoughts/images (Obsessions)', th: 'อาการย้ำคิด (ความคิดผุดซ้ำๆ ก่อความทุกข์ใจ ขัดขืนไม่ได้)' },
+      { id: 'compulsions', cat: 'anxiety', en: 'Repetitive behaviors/rituals to relieve anxiety (Compulsions)', th: 'อาการย้ำทำ (ล้างมือ ตรวจซ้ำ จัดเรียง เพื่อลดความกังวลชั่วคราว)' },
+      { id: 'hoarding_behavior', cat: 'anxiety', en: 'Persistent difficulty discarding possessions causing clutter', th: 'พฤติกรรมเก็บสะสมของ ทิ้งไม่ลงจนรกกระทบการใช้ชีวิต' },
+      { id: 'stressor_maladjustment', cat: 'anxiety', en: 'Emotional/behavioral maladjustment following an identifiable life stressor', th: 'ปรับตัวไม่ได้ต่อเหตุการณ์เครียดในชีวิตจนกระทบการทำงาน/สังคม' },
+      { id: 'trauma_exposure', cat: 'anxiety', en: 'Exposure to life-threatening trauma, assault, disaster, or abuse', th: 'เผชิญหรือพบเห็นเหตุการณ์ภยันตรายร้ายแรง/สะเทือนใจอย่างรุนแรง' },
+      { id: 'flashbacks_nightmares', cat: 'anxiety', en: 'Intrusive trauma memories, vivid flashbacks, or nightmares', th: 'ภาพเหตุการณ์ย้อนกลับ (Flashbacks) หรือฝันร้ายเกี่ยวกับเหตุการณ์' },
+      { id: 'trauma_avoidance_numbing', cat: 'anxiety', en: 'Avoidance of trauma reminders, emotional numbing, or self-blame', th: 'หลีกเลี่ยงสิ่งกระตุ้น เหม่อลอย ชาด้านอารมณ์ หรือกล่าวโทษตนเอง' },
 
-      // --- 3. MOOD & SUICIDE ---
-      { id: 'depressed_mood', cat: 'mood', en: 'Depressed, sad, or hopeless mood most of the day (often worse in morning)', th: 'อารมณ์เศร้า หดหู่ แทบทั้งวันเกือบทุกวัน (มักเด่นตอนเช้า)' },
-      { id: 'anhedonia', cat: 'mood', en: 'Markedly diminished interest or pleasure in activities (Anhedonia)', th: 'หมดความสนใจหรือความเพลิดเพลินในกิจกรรมที่เคยทำ' },
-      { id: 'appetite_weight_change', cat: 'mood', en: 'Significant appetite or unintentional weight change (loss or gain)', th: 'เบื่ออาหารหรืออยากอาหารมากผิดปกติ น้ำหนักลดหรือเพิ่ม' },
-      { id: 'sleep_disturbance', cat: 'mood', en: 'Insomnia or hypersomnia nearly every day', th: 'นอนไม่หลับ หรือหลับมากผิดปกติ' },
-      { id: 'psychomotor_change', cat: 'mood', en: 'Psychomotor retardation or agitation', th: 'เคลื่อนไหวและทำอะไรช้าลง หรือกระสับกระส่าย' },
-      { id: 'fatigue_low_energy', cat: 'mood', en: 'Fatigue or loss of energy', th: 'เหนื่อยอ่อนเพลีย ไม่มีแรง' },
-      { id: 'poor_concentration', cat: 'mood', en: 'Impaired concentration, memory, or indecisiveness', th: 'สมาธิบกพร่อง ความจำแย่ ตัดสินใจลำบาก' },
+      // Mood & Suicide
+      { id: 'depressed_mood', cat: 'mood', en: 'Depressed, sad, or empty mood most of the day', th: 'มีอารมณ์เศร้า หดหู่ แทบทั้งวัน เกือบทุกวัน' },
+      { id: 'anhedonia', cat: 'mood', en: 'Markedly diminished interest or pleasure (Anhedonia)', th: 'หมดหรือลดความสนใจ/ความเพลิดเพลินในกิจกรรมที่เคยชอบ' },
+      { id: 'appetite_weight_change', cat: 'mood', en: 'Significant appetite or unintentional weight change', th: 'เบื่ออาหารหรือกินมากขึ้น น้ำหนักลดหรือเพิ่มโดยไม่ตั้งใจ' },
+      { id: 'sleep_disturbance', cat: 'mood', en: 'Insomnia or hypersomnia nearly every day', th: 'นอนไม่หลับหรือหลับมากผิดปกติเกือบทุกวัน' },
+      { id: 'psychomotor_change', cat: 'mood', en: 'Psychomotor retardation or agitation', th: 'เคลื่อนไหว/ทำอะไรช้าลง หรือกระสับกระส่ายอยู่ไม่สุข' },
+      { id: 'fatigue_low_energy', cat: 'mood', en: 'Fatigue or loss of energy', th: 'เหนื่อย อ่อนเพลีย ไม่มีแรง' },
+      { id: 'poor_concentration', cat: 'mood', en: 'Impaired concentration, attention, or indecisiveness', th: 'สมาธิบกพร่อง ตัดสินใจลำบาก วอกแวก' },
       { id: 'worthlessness_guilt', cat: 'mood', en: 'Feelings of worthlessness or excessive/inappropriate guilt', th: 'รู้สึกไร้ค่า สิ้นหวัง หรือรู้สึกผิดมากเกินควร' },
-      { id: 'suicidal_ideation', cat: 'mood', en: 'Recurrent death wishes or suicidal ideation (thoughts of ending life)', th: 'คิดไม่อยากมีชีวิตอยู่ หรือมีความคิดฆ่าตัวตาย (Suicidal Ideation)' },
-      { id: 'suicidal_plan', cat: 'mood', en: 'Specific suicidal plan or preparation', th: 'มีการวางแผนฆ่าตัวตายอย่างชัดเจน (Suicidal Plan)' },
-      { id: 'suicide_attempt', cat: 'mood', en: 'Recent or past suicide attempt / self-harm act', th: 'มีความพยายามหรือการกระทำฆ่าตัวตาย (Suicide Attempt)' },
-      { id: 'postpartum_onset', cat: 'mood', en: 'Depressive mood onset following childbirth (Postpartum)', th: 'อาการซึมเศร้าเกิดขึ้นภายหลังการคลอดบุตร' },
-      { id: 'elevated_irritable_mood', cat: 'mood', en: 'Abnormally elevated, euphoric, or irritable mood + high energy', th: 'อารมณ์รื่นเริงสนุกสนานหรือหงุดหงิดผิดปกติร่วมกับมีพลังสูง' },
-      { id: 'grandiosity', cat: 'mood', en: 'Inflated self-esteem or grandiosity', th: 'รู้สึกตนเองมีความสำคัญหรือยิ่งใหญ่ผิดปกติ' },
-      { id: 'decreased_need_sleep', cat: 'mood', en: 'Decreased need for sleep (feels rested after very few hours)', th: 'นอนน้อยกว่าปกติแต่ยังมีเรี่ยวแรงมาก' },
-      { id: 'pressured_speech', cat: 'mood', en: 'More talkative than usual / pressured speech', th: 'พูดมาก พูดเร็ว หรือพูดไม่ยอมหยุด' },
-      { id: 'racing_thoughts', cat: 'mood', en: 'Flight of ideas or racing thoughts', th: 'ความคิดแล่นเร็ว คิดเปลี่ยนเรื่องเร็ว' },
-      { id: 'distractibility', cat: 'mood', en: 'Easily distracted by unimportant external stimuli', th: 'วอกแวกง่าย เปลี่ยนความสนใจรวดเร็ว' },
-      { id: 'increased_goal_activity', cat: 'mood', en: 'Increased goal-directed activity or hyperactivity', th: 'มีกิจกรรมมากผิดปกติ กระตือรือร้นเกินควร' },
-      { id: 'risky_behavior', cat: 'mood', en: 'Reckless pleasure-seeking (spending sprees, gambling, sexual indiscretions)', th: 'ตัดสินใจเสี่ยง (ซื้อของฟุ่มเฟือย ลงทุนเสี่ยง สำส่อนทางเพศ)' },
-      { id: 'chronic_mood_fluctuation', cat: 'mood', en: 'Chronic fluctuating subthreshold highs & lows (Cyclothymic pattern)', th: 'อารมณ์ขึ้นลงสลับกันเรื้อรังแต่ไม่รุนแรงถึงขั้น Mania/MDD' },
+      { id: 'suicidal_ideation', cat: 'mood', en: 'Death wish or recurrent suicidal ideation', th: 'ไม่อยากมีชีวิตอยู่ หรือมีความคิดฆ่าตัวตายซ้ำๆ' },
+      { id: 'suicidal_plan', cat: 'mood', en: 'Specific suicidal plan', th: 'มีการวางแผนฆ่าตัวตายอย่างชัดเจน' },
+      { id: 'suicide_attempt', cat: 'mood', en: 'Suicidal act or recent suicide attempt', th: 'มีพฤติกรรมทำร้ายตนเองหรือพยายามฆ่าตัวตาย' },
+      { id: 'postpartum_onset', cat: 'mood', en: 'Depressive onset following childbirth (Postpartum)', th: 'เริ่มมีอาการซึมเศร้าภายหลังการคลอดบุตร' },
+      { id: 'elevated_irritable_mood', cat: 'mood', en: 'Abnormally elevated, euphoric, or irritable mood + increased energy', th: 'อารมณ์รื่นเริงสนุกสนานหรือหงุดหงิดโกรธง่ายผิดปกติร่วมกับพลังล้น' },
+      { id: 'grandiosity', cat: 'mood', en: 'Inflated self-esteem or grandiosity', th: 'รู้สึกตนเองมีความสำคัญหรือยิ่งใหญ่กว่าความเป็นจริง' },
+      { id: 'decreased_need_sleep', cat: 'mood', en: 'Decreased need for sleep (feels rested after very few hours)', th: 'นอนน้อยกว่าปกติมากแต่ยังรู้สึกมีแรง' },
+      { id: 'pressured_speech', cat: 'mood', en: 'More talkative than usual or pressured speech', th: 'พูดมาก พูดเร็ว หรือพูดไม่ยอมหยุด' },
+      { id: 'racing_thoughts', cat: 'mood', en: 'Flight of ideas or racing thoughts', th: 'ความคิดแล่นเร็ว คิดเปลี่ยนเรื่องอย่างรวดเร็ว' },
+      { id: 'distractibility', cat: 'mood', en: 'Marked distractibility', th: 'วอกแวกง่าย เปลี่ยนความสนใจอย่างรวดเร็ว' },
+      { id: 'increased_goal_activity', cat: 'mood', en: 'Increased goal-directed activity or hyperactivity', th: 'มีกิจกรรมมากกว่าปกติ ทำหลายอย่างพร้อมกัน' },
+      { id: 'risky_behavior', cat: 'mood', en: 'Reckless risky behavior (spending sprees, gambling, sexual indiscretions)', th: 'ตัดสินใจเสี่ยงอันตราย (ซื้อของฟุ่มเฟือย ลงทุนเกินตัว สำส่อนทางเพศ)' },
+      { id: 'chronic_mood_fluctuation', cat: 'mood', en: 'Chronic fluctuating subthreshold highs and lows', th: 'อารมณ์แกว่งขึ้นลงระดับไม่รุนแรงเรื้อรังต่อเนื่อง' },
 
-      // --- 4. PSYCHOSIS & SCHIZOPHRENIA ---
-      { id: 'delusions', cat: 'psychosis', en: 'Delusions (persecutory, grandiose, reference, somatic, jealous, thought broadcasting/insertion)', th: 'อาการหลงผิด (ระแวงถูกทำร้าย ยิ่งใหญ่ คิดว่าอ้างอิงถึงตน ความคิดถูกถ่ายทอด)' },
-      { id: 'hallucinations', cat: 'psychosis', en: 'Hallucinations (auditory, visual, olfactory, tactile, gustatory)', th: 'อาการประสาทหลอน (หูแว่ว เห็นภาพหลอน โดยไม่มีสิ่งเร้าจริง)' },
-      { id: 'disorganized_speech', cat: 'psychosis', en: 'Disorganized speech (incoherence, loosening of association, blocking, tangentiality)', th: 'พูดสับสนไม่รู้เรื่อง ไม่เชื่อมโยง ตอบไม่ตรงคำถาม ความคิดหยุดชะงัก' },
-      { id: 'disorganized_catatonic_behavior', cat: 'psychosis', en: 'Grossly disorganized or catatonic behavior (stupor, waxy flexibility, odd postures)', th: 'พฤติกรรมแปลกประหลาด หรืออาการเกร็ง/นิ่ง (Catatonia)' },
-      { id: 'negative_symptoms', cat: 'psychosis', en: 'Negative symptoms (flat/blunted affect, alogia, avolition, asociality)', th: 'อาการด้านลบ (อารมณ์เฉยเมย พูดน้อย ไร้แรงจูงใจ แยกตัวจากสังคม)' },
-      { id: 'poor_insight_psychosis', cat: 'psychosis', en: 'Out of reality / poor insight (denies illness) & impaired executive functioning', th: 'สูญเสียการรับรู้ความจริง ไม่ยอมรับว่าป่วย การตัดสินใจเสีย' },
+      // Psychosis & Schizophrenia
+      { id: 'delusions', cat: 'psychosis', en: 'Delusions (persecutory, reference, grandiose, bizarre, thought broadcasting/insertion)', th: 'ความคิดหลงผิด (หวาดระแวง คิดว่าคนพูดถึง ยิ่งใหญ่ คิดว่าถูกอ่าน/แทรกความคิด)' },
+      { id: 'hallucinations', cat: 'psychosis', en: 'Hallucinations without external stimulus (auditory, visual, tactile, etc.)', th: 'ประสาทหลอนโดยไม่มีสิ่งเร้าจริง (หูแว่ว เห็นภาพหลอน ได้กลิ่น/สัมผัสหลอน)' },
+      { id: 'disorganized_speech', cat: 'psychosis', en: 'Disorganized speech (incoherence, loosening of association, tangentiality, blocking)', th: 'พูดสับสน ไม่เชื่อมโยง ตอบไม่ตรงคำถาม หรือความคิดหยุดชะงัก' },
+      { id: 'disorganized_catatonic_behavior', cat: 'psychosis', en: 'Grossly disorganized or catatonic behavior (stupor, waxy flexibility, echolalia)', th: 'พฤติกรรมแปลกประหลาดไม่สมเหตุสมผล หรืออาการเกร็ง/นิ่ง/เลียนแบบคำพูด' },
+      { id: 'negative_symptoms', cat: 'psychosis', en: 'Negative symptoms (flat/blunted affect, alogia, avolition, asociality)', th: 'อาการทางลบ (อารมณ์เฉยเมย พูดน้อย เฉื่อยชา แยกตัวจากสังคม)' },
+      { id: 'poor_insight_psychosis', cat: 'psychosis', en: 'Out of reality / denies illness (lack of insight)', th: 'สูญเสียการรับรู้ความจริง ไม่ยอมรับว่าตนเองป่วย' },
 
-      // --- 5. SOMATIC SYMPTOM & RELATED ---
-      { id: 'distressing_somatic_symptoms', cat: 'somatic', en: '≥ 1 distressing physical symptoms disrupting daily life (headaches, GI, pain)', th: 'มีอาการเจ็บป่วยทางกายตั้งแต่ 1 อาการขึ้นไปจนกระทบชีวิตประจำวัน' },
-      { id: 'excessive_health_worry', cat: 'somatic', en: 'Excessive health anxiety, frequent doctor visits & checking despite normal exams', th: 'หมกมุ่นกังวลว่าเป็นโรคร้ายแรง ขอตรวจร่างกายบ่อยแต่ไม่หายกังวล' },
-      { id: 'neurological_conversion', cat: 'somatic', en: 'Unexplained voluntary motor/sensory deficits or seizures + la belle indifférence', th: 'อาการผิดปกติทางระบบประสาท/กล้ามเนื้อที่อธิบายทางกายไม่ได้ (ไม่ทุกข์ร้อน)' },
-      { id: 'psych_worsens_medical', cat: 'somatic', en: 'Psychological stress/HPA axis worsens existing medical illness (migraine, ulcer, asthma, CVD)', th: 'ความเครียด/จิตใจทำให้อาการโรคทางกายเดิมแย่ลง (ไมเกรน แผลกระเพาะ หอบหืด)' },
-      { id: 'bdd_flaw_preoccupation', cat: 'somatic', en: 'Preoccupation with perceived physical flaw + repetitive mirror checking / cosmetic surgery seeking', th: 'หมกมุ่นว่าอวัยวะมีตำหนิน่าเกลียด ส่องกระจกเช็คซ้ำๆ อยากศัลยกรรม' },
+      // Somatic Symptom & Related
+      { id: 'distressing_somatic_symptoms', cat: 'somatic', en: '≥ 1 distressing physical symptoms (pain, GI, fatigue) disrupting daily life', th: 'มีอาการเจ็บป่วยทางกายตั้งแต่ 1 อาการขึ้นไปจนกระทบชีวิตประจำวัน' },
+      { id: 'excessive_health_worry', cat: 'somatic', en: 'Excessive health anxiety, doctor shopping, or fear of serious disease', th: 'กังวล/หมกมุ่นว่าตนเป็นโรคร้ายแรง มาตรวจร่างกายบ่อยแต่ไม่คลายกังวล' },
+      { id: 'neurological_conversion', cat: 'somatic', en: 'Unexplained motor/sensory neurological deficit or pseudoseizures (la belle indifférence)', th: 'กล้ามเนื้อ/ประสาทรับความรู้สึกผิดปกติหรือชักโดยอธิบายทางกายไม่ได้ทั้งหมด' },
+      { id: 'psych_worsens_medical', cat: 'somatic', en: 'Stress/psychological factors directly aggravate an existing medical illness', th: 'ความเครียด/ภาวะจิตใจกระตุ้นให้โรคทางกายเดิม (ไมเกรน แผลกระเพาะ หอบหืด) กำเริบ' },
+      { id: 'bdd_flaw_preoccupation', cat: 'somatic', en: 'Preoccupation with perceived physical flaw unobservable to others + mirror checking', th: 'หมกมุ่นว่าอวัยวะบางส่วน (ใบหน้า จมูก คาง) น่าเกลียด ส่องกระจก/เปรียบเทียบซ้ำๆ' },
 
-      // --- 6. PERSONALITY DISORDERS ---
-      { id: 'pervasive_distrust', cat: 'personality', en: 'Pervasive distrust, reading hidden threats, holding grudges (Paranoid)', th: 'ไม่ไว้ใจผู้อื่น ระแวงเจตนา เก็บความแค้นฝังใจ' },
-      { id: 'social_detachment_cold', cat: 'personality', en: 'Emotional coldness, solitary preference, indifferent to praise/criticism (Schizoid)', th: 'ไร้อารมณ์ ไม่สนใจความสัมพันธ์ใกล้ชิด ชอบอยู่ลำพัง' },
-      { id: 'magical_thinking_eccentric', cat: 'personality', en: 'Magical thinking (telepathy/6th sense), eccentric speech & behavior (Schizotypal)', th: 'เชื่อเรื่องไสยศาสตร์/สัมผัสที่ 6 พฤติกรรมและวิธีพูดแปลกประหลาด' },
-      { id: 'disregard_rules_remorse', cat: 'personality', en: 'Disregard for rules & rights of others, deceitful, impulsive, lack of remorse (Antisocial)', th: 'ไม่เคารพกฎเกณฑ์ ละเมิดสิทธิผู้อื่น ขาดความรู้สึกผิด' },
-      { id: 'abandonment_fear', cat: 'personality', en: 'Frantic fear of abandonment & unstable intense relationships (Borderline)', th: 'กลัวการถูกทอดทิ้งอย่างรุนแรง ความสัมพันธ์ไม่มั่นคง' },
-      { id: 'rapid_mood_instability', cat: 'personality', en: 'Rapid mood shifts (hours/days), chronic emptiness, intense inappropriate anger', th: 'อารมณ์แปรปรวนเร็วในไม่กี่ชั่วโมง/วัน รู้สึกว่างเปล่าเรื้อรัง โกรธรุนแรง' },
-      { id: 'impulsive_self_damage', cat: 'personality', en: 'Impulsive self-damaging behaviors or recurrent self-harm threats', th: 'หุนหันพลันแล่นทำก่อนคิด ขู่ทำร้ายตนเองซ้ำๆ' },
-      { id: 'attention_seeking_dramatic', cat: 'personality', en: 'Excessive attention-seeking, theatrical/dramatic, seductive, superficial (Histrionic)', th: 'เรียกร้องความสนใจอย่างมาก แสดงออกเหมือนละคร ยั่วยวน ผิวเผิน' },
-      { id: 'narcissistic_entitlement', cat: 'personality', en: 'Sense of superiority, need for admiration, lacks empathy, fragile to criticism (Narcissistic)', th: 'คิดว่าตนเหนือกว่า ต้องการคำชื่นชม ขาดความเห็นใจ ทนคำวิจารณ์ไม่ได้' },
-      { id: 'rejection_hypersensitivity', cat: 'personality', en: 'Social inhibition, feels inadequate, avoids closeness due to fear of rejection (Avoidant)', th: 'อยากมีสังคมแต่หลีกเลี่ยงเพราะกลัวถูกปฏิเสธ รู้สึกด้อยกว่าผู้อื่น' },
-      { id: 'excessive_dependency', cat: 'personality', en: 'Cannot make decisions alone, submissive, fears being left alone (Dependent)', th: 'ตัดสินใจเองไม่ได้ ต้องพึ่งพาผู้อื่น ยอมตามง่าย กลัวอยู่ลำพัง' },
-      { id: 'rigid_perfectionism', cat: 'personality', en: 'Rigid preoccupation with order, rules, perfectionism, unable to delegate (OCPD)', th: 'ยึดติดระเบียบและกฎเกณฑ์เคร่งครัด สมบูรณ์แบบจนงานไม่เสร็จ ไม่ไว้ใจคนอื่น' },
+      // Personality Disorders
+      { id: 'pervasive_distrust', cat: 'personality', en: 'Pervasive distrust, suspiciousness, holding grudges, doubting loyalty', th: 'ไม่ไว้ใจผู้อื่น ระแวงแปลเจตนาในแง่ร้าย แค้นฝังใจ สงสัยความซื่อสัตย์' },
+      { id: 'social_detachment_cold', cat: 'personality', en: 'Emotional coldness, detachment, no desire for close relationships', th: 'ไร้อารมณ์ แยกตัว ไม่สนใจผูกพันหรือคำชม/คำวิจารณ์จากผู้อื่น' },
+      { id: 'magical_thinking_eccentric', cat: 'personality', en: 'Magical thinking, superstitious beliefs, odd speech & eccentric behavior', th: 'เชื่อเรื่องไสยศาสตร์/เหนือธรรมชาติเกินขอบเขต พูดและทำตัวแปลกประหลาด' },
+      { id: 'disregard_rules_remorse', cat: 'personality', en: 'Disregard for rules/rights of others, impulsivity, lack of remorse', th: 'ไม่เคารพกฎเกณฑ์ ละเมิดสิทธิผู้อื่น หุนหันพลันแล่น ขาดความรู้สึกผิด' },
+      { id: 'abandonment_fear', cat: 'personality', en: 'Intense fear of abandonment & chronic feelings of emptiness', th: 'กลัวการถูกทอดทิ้งอย่างรุนแรง รู้สึกว่างเปล่าภายในเรื้อรัง' },
+      { id: 'rapid_mood_instability', cat: 'personality', en: 'Rapid mood swings (hours/days), intense anger, unstable relationships', th: 'อารมณ์เปลี่ยนแปลงรวดเร็วในระดับชั่วโมง/วัน โกรธรุนแรง สัมพันธภาพไม่มั่นคง' },
+      { id: 'impulsive_self_damage', cat: 'personality', en: 'Impulsive self-damaging acts or recurrent self-harm threats', th: 'พฤติกรรมหุนหันพลันแล่นอันตราย หรือขู่ทำร้ายตนเองซ้ำๆ' },
+      { id: 'attention_seeking_dramatic', cat: 'personality', en: 'Excessive attention-seeking, theatrical/seductive demeanor, shallow emotions', th: 'เรียกร้องความสนใจมาก ท่าทางเหมือนแสดงละคร ยั่วยวน สัมพันธภาพผิวเผิน' },
+      { id: 'narcissistic_entitlement', cat: 'personality', en: 'Sense of entitlement, need for admiration, hypersensitivity to criticism, low empathy', th: 'คิดว่าตนสำคัญกว่าผู้อื่น ทนคำวิจารณ์ไม่ได้ ขาดความเห็นใจ เอาเปรียบผู้อื่น' },
+      { id: 'rejection_hypersensitivity', cat: 'personality', en: 'Hypersensitivity to rejection, feelings of inadequacy, avoids closeness despite wanting it', th: 'ไวต่อการถูกปฏิเสธ รู้สึกด้อยกว่าผู้อื่น อยากมีเพื่อนแต่หลีกเลี่ยงเพราะกลัวถูกปฏิเสธ' },
+      { id: 'excessive_dependency', cat: 'personality', en: 'Excessive need to be taken care of, unable to decide alone, submissive', th: 'ตัดสินใจเองไม่ได้ ต้องพึ่งพาผู้อื่น ไม่กล้าขัดแย้ง กลัวการอยู่ลำพัง' },
+      { id: 'rigid_perfectionism', cat: 'personality', en: 'Rigid preoccupation with order, rules, perfectionism, unable to delegate', th: 'หมกมุ่นกับระเบียบ กฎเกณฑ์ ความสมบูรณ์แบบ ไม่ยืดหยุ่น ไม่ไว้ใจให้คนอื่นทำงานแทน' },
 
-      // --- 7. DISSOCIATIVE DISORDERS ---
-      { id: 'multiple_identities', cat: 'dissociative', en: '≥ 2 distinct identities/personality states with memory gaps', th: 'มีอัตลักษณ์ตั้งแต่ 2 แบบขึ้นไปพร้อมภาวะความจำขาดตอน' },
-      { id: 'dissociative_amnesia_sym', cat: 'dissociative', en: 'Psychogenic loss of personal/traumatic autobiographical memory (localized/selective/fugue)', th: 'สูญเสียความทรงจำส่วนตัวหรือเหตุการณ์สะเทือนใจจากจิตใจ' },
-      { id: 'depersonalization_derealization', cat: 'dissociative', en: 'Feeling detached from own body (Depersonalization) or surroundings feel unreal/dreamlike (Derealization)', th: 'รู้สึกหลุดออกจากร่าง หรือรู้สึกสิ่งรอบตัวไม่จริงเหมือนอยู่ในความฝัน' },
+      // Dissociative Disorders
+      { id: 'multiple_identities', cat: 'dissociative', en: 'Two or more distinct identity states with discontinuous memory/behavior', th: 'มีอัตลักษณ์ตั้งแต่ 2 แบบขึ้นไปสลับกัน ร่วมกับการลืมเรื่องราวสำคัญ' },
+      { id: 'dissociative_amnesia_sym', cat: 'dissociative', en: 'Inability to recall important personal/traumatic information (Localized/Selective/Fugue)', th: 'สูญเสียความทรงจำส่วนตัว/เหตุการณ์สะเทือนใจจากสาเหตุทางจิตใจ' },
+      { id: 'depersonalization_derealization', cat: 'dissociative', en: 'Feeling detached from own body (Depersonalization) or surroundings feel unreal (Derealization)', th: 'รู้สึกเหมือนหลุดออกจากร่าง หรือสิ่งรอบตัวไม่จริงเหมือนอยู่ในความฝัน' },
 
-      // --- 8. FEEDING & EATING DISORDERS ---
-      { id: 'energy_restriction', cat: 'eating', en: 'Persistent restriction of food/energy intake', th: 'จำกัดการกินอาหารหรือพลังงานอย่างเข้มงวด' },
-      { id: 'fear_weight_gain', cat: 'eating', en: 'Intense fear of gaining weight & distorted body image', th: 'กลัวน้ำหนักเพิ่มอย่างรุนแรง รับรู้รูปร่างและน้ำหนักตนผิดปกติ' },
-      { id: 'binge_eating', cat: 'eating', en: 'Recurrent binge eating (< 2 hrs, excessive calorie intake, loss of control)', th: 'กินจุกินเร็วปริมาณมากผิดปกติ (< 2 ชม.) และควบคุมไม่ได้' },
-      { id: 'compensatory_purging', cat: 'eating', en: 'Inappropriate compensatory behaviors (self-induced vomiting, laxatives, fasting, over-exercise)', th: 'พฤติกรรมชดเชยที่ไม่เหมาะสม (ล้วงคอ ยาระบาย อดอาหาร ออกกำลังกายหักโหม)' },
+      // Feeding & Eating Disorders
+      { id: 'energy_restriction', cat: 'eating', en: 'Persistent restriction of energy intake leading to low body weight', th: 'จำกัดการกินอาหาร/พลังงานอย่างมากจนน้ำหนักต่ำกว่าเกณฑ์' },
+      { id: 'fear_weight_gain', cat: 'eating', en: 'Intense fear of gaining weight & distorted body shape/weight perception', th: 'กลัวอ้วนอย่างรุนแรง รับรู้รูปร่างและน้ำหนักของตนเองผิดปกติ' },
+      { id: 'binge_eating', cat: 'eating', en: 'Recurrent binge eating (< 2 hrs, high-calorie foods, sense of lack of control)', th: 'กินจุกินเร็วปริมาณมากผิดปกติ (< 2 ชม.) รู้สึกควบคุมการกินไม่ได้' },
+      { id: 'compensatory_purging', cat: 'eating', en: 'Inappropriate compensatory behaviors (vomiting, laxatives, diuretics, fasting, excess exercise)', th: 'พฤติกรรมชดเชยที่ไม่เหมาะสม (ล้วงคอ ยาระบาย ยาขับปัสสาวะ อดอาหาร ออกกำลังหักโหม)' },
 
-      // --- 9. SLEEP-WAKE DISORDERS ---
-      { id: 'insomnia_difficulty', cat: 'sleep', en: 'Difficulty initiating/maintaining sleep or early morning awakening despite opportunity', th: 'หลับยาก หลับไม่สนิท ตื่นบ่อย หรือตื่นเร็วแล้วหลับต่อไม่ได้' },
-      { id: 'daytime_sleep_attacks', cat: 'sleep', en: 'Irresistible daytime sleep attacks / naps (REM intrusion)', th: 'ง่วงนอนและงีบหลับฉับพลันฝืนไม่ได้ในตอนกลางวัน' },
-      { id: 'cataplexy_hypocretin', cat: 'sleep', en: 'Sudden bilateral muscle weakness triggered by laughter (Cataplexy), low CSF hypocretin, or REM ≤ 15m', th: 'กล้ามเนื้ออ่อนแรงฉับพลันขณะขำ (Cataplexy) หรือขาดสาร Hypocretin' },
-      { id: 'snoring_apnea', cat: 'sleep', en: 'Loud snoring, witnessed breathing pauses (apneas), gasping, unrefreshed waking', th: 'กรนดัง หยุดหายใจเป็นพักๆ ระหว่างหลับ ตื่นมาไม่สดชื่น' },
-      { id: 'excessive_sleepiness_7h', cat: 'sleep', en: 'Excessive daytime sleepiness despite ≥ 7 hours of main night sleep', th: 'ง่วงนอนมากผิดปกติทั้งที่ได้นอนกลางคืนเต็มที่ ≥ 7 ชั่วโมง' },
-      { id: 'distressing_nightmares', cat: 'sleep', en: 'Repeated distressing REM nightmares, clearly recalled, rapidly alert upon waking', th: 'ฝันร้ายซ้ำๆ จำความฝันได้ชัดเจน ปลุกตื่นง่ายและไม่สับสน' },
-      { id: 'nrem_sleepwalking_terrors', cat: 'sleep', en: 'Sleepwalking or sleep terrors (NREM), amnesia for episodes, confused when awakened', th: 'ละเมอเดินหรือฝันผวาช่วง NREM จำเหตุการณ์ไม่ได้ ปลุกตื่นแล้วสับสน' },
-      { id: 'rem_acting_out_dreams', cat: 'sleep', en: 'Violent movements acting out dreams during REM sleep, alert upon waking', th: 'ขยับตัว/แสดงท่าทางรุนแรงตามความฝันช่วง REM ปลุกตื่นแล้วไม่สับสน' },
-      { id: 'restless_legs_urge', cat: 'sleep', en: 'Uncomfortable creeping/aching urge to move legs in evening/bedtime, relieved by movement', th: 'รู้สึกไม่สบาย/ยุบยับที่ขาช่วงเย็นหรือก่อนนอน ต้องขยับขาจึงดีขึ้น' },
-      { id: 'circadian_misalignment', cat: 'sleep', en: 'Circadian sleep-wake misalignment (Delayed, Advanced, Non-24h, Irregular, Shift work, Jet lag)', th: 'วงจรหลับ-ตื่นไม่สอดคล้องกับเวลาปกติ (นอนดึกตื่นสาย ทำงานกะ Jet lag)' },
+      // Sleep-Wake Disorders
+      { id: 'insomnia_difficulty', cat: 'sleep', en: 'Difficulty initiating/maintaining sleep or early morning awakening', th: 'หลับยาก หลับไม่สนิท ตื่นบ่อย หรือตื่นเร็วแล้วหลับต่อไม่ได้' },
+      { id: 'daytime_sleep_attacks', cat: 'sleep', en: 'Recurrent irresistible daytime naps / sudden REM sleep attacks', th: 'ง่วงและงีบหลับอย่างรวดเร็วฝืนไม่ได้ซ้ำๆ ในตอนกลางวัน' },
+      { id: 'cataplexy_hypocretin', cat: 'sleep', en: 'Cataplexy (sudden bilateral muscle weakness triggered by laughter), low CSF hypocretin, or REM ≤ 15 min', th: 'กล้ามเนื้ออ่อนแรงทันทีเมื่อขำ (Cataplexy) หรือขาดสาร Hypocretin / REM ≤ 15 นาที' },
+      { id: 'snoring_apnea', cat: 'sleep', en: 'Loud snoring, witnessed breathing pauses (apnea), or unrefreshing sleep', th: 'กรนดัง หยุดหายใจเป็นพักๆ ขณะหลับ ตื่นมาไม่สดชื่น มึนงงกลางวัน' },
+      { id: 'excessive_sleepiness_7h', cat: 'sleep', en: 'Excessive daytime sleepiness despite ≥ 7 hours of main sleep', th: 'ง่วงหรือหลับมากผิดปกติทั้งที่ได้นอนเต็มที่ตั้งแต่ 7 ชม. ขึ้นไป' },
+      { id: 'distressing_nightmares', cat: 'sleep', en: 'Repeated distressing REM nightmares (vivid recall, alert upon waking)', th: 'ฝันร้ายซ้ำๆ ในช่วง REM จำความฝันได้ ปลุกตื่นง่ายไม่สับสน' },
+      { id: 'nrem_sleepwalking_terrors', cat: 'sleep', en: 'Sleepwalking or sleep terrors during NREM (amnesia & confused upon waking)', th: 'ละเมอเดินหรือฝันผวาช่วง NREM จำเหตุการณ์ไม่ได้ ปลุกตื่นจะสับสน' },
+      { id: 'rem_acting_out_dreams', cat: 'sleep', en: 'Violent dream-enacting movements during REM sleep (alert upon waking)', th: 'เคลื่อนไหวรุนแรงตามความฝันช่วง REM เสี่ยงอุบัติเหตุ ตื่นมาไม่สับสน' },
+      { id: 'restless_legs_urge', cat: 'sleep', en: 'Evening/bedtime uncomfortable creeping sensation & urge to move legs', th: 'รู้สึกไม่สบายเหมือนมีอะไรไต่ที่ขาตอนเย็น/ก่อนนอน ต้องขยับขาหรือเดิน' },
+      { id: 'circadian_misalignment', cat: 'sleep', en: 'Sleep-wake clock misalignment (Delayed, Advanced, Shift work, Jet lag)', th: 'วงจรหลับ-ตื่นไม่ตรงกับเวลาปกติ (นอนดึกตื่นสาย ทำงานเป็นกะ Jet lag)' },
 
-      // --- 10. SUBSTANCE USE DISORDERS (11 DSM CRITERIA + ACUTE) ---
-      { id: 'sud_larger_longer', cat: 'substance', en: '1. Using substance in larger amounts or longer than intended', th: 'ใช้สารในปริมาณมากกว่าหรือนานกว่าที่ตั้งใจไว้' },
-      { id: 'sud_failed_control', cat: 'substance', en: '2. Persistent desire or unsuccessful efforts to cut down/control use', th: 'พยายามลดหรือควบคุมการใช้สารแต่ไม่สำเร็จ' },
-      { id: 'sud_time_spent', cat: 'substance', en: '3. Great deal of time spent obtaining, using, or recovering from substance', th: 'ใช้เวลามากไปกับการหาสาร การเสพ หรือฟื้นตัวจากฤทธิ์สาร' },
-      { id: 'sud_craving', cat: 'substance', en: '4. Strong desire or urge to use substance (Craving)', th: 'มีความอยากหรือแรงกระตุ้นอย่างมากที่จะใช้สาร' },
-      { id: 'sud_role_impairment', cat: 'substance', en: '5. Recurrent use causing failure in work, school, or home obligations', th: 'ใช้สารซ้ำๆ จนบกพร่องต่อการงาน การเรียน หรือครอบครัว' },
-      { id: 'sud_social_problems', cat: 'substance', en: '6. Continued use despite persistent social/interpersonal problems', th: 'ใช้สารต่อเนื่องแม้เกิดปัญหาความสัมพันธ์หรือสังคม' },
-      { id: 'sud_activities_given_up', cat: 'substance', en: '7. Important social, work, or recreational activities reduced/given up', th: 'ลดหรือยกเลิกกิจกรรมสำคัญเพราะการใช้สาร' },
-      { id: 'sud_hazardous_use', cat: 'substance', en: '8. Recurrent use in physically hazardous situations', th: 'ใช้สารซ้ำๆ ในสถานการณ์ที่อันตรายต่อร่างกาย' },
-      { id: 'sud_continued_harm', cat: 'substance', en: '9. Continued use despite knowing persistent physical/psychological harm', th: 'ใช้สารต่อแม้รู้ว่าก่อให้เกิดปัญหาทางกายหรือจิตใจ' },
-      { id: 'sud_tolerance', cat: 'substance', en: '10. Tolerance (needs higher dose for effect, or diminished effect at same dose)', th: 'อาการดื้อยา (ต้องเพิ่มปริมาณเพื่อให้ได้ผลเท่าเดิม)' },
-      { id: 'sud_withdrawal', cat: 'substance', en: '11. Withdrawal syndrome or taking substance to relieve withdrawal', th: 'อาการขาดยา/ถอนยา หรือต้องใช้สารเพื่อบรรเทาอาการขาดยา' },
-      { id: 'acute_intox_withdrawal', cat: 'substance', en: 'Acute intoxication/withdrawal signs (tremors, sweating, tachycardia, hypertension, confusion, seizures)', th: 'อาการมึนเมาหรือถอนยาเฉียบพลัน (สั่น เหงื่อแตก หัวใจเต้นเร็ว ความดันสูง สับสน ชัก)' },
+      // Substance Use Disorders (11 DSM Criteria + Intox/WD)
+      { id: 'sud_larger_longer', cat: 'substance', en: '1. Substance taken in larger amounts or over a longer period than intended', th: '1. ใช้สารในปริมาณมากกว่าหรือนานกว่าที่ตั้งใจไว้' },
+      { id: 'sud_failed_control', cat: 'substance', en: '2. Persistent desire or unsuccessful efforts to cut down/control use', th: '2. พยายามลดหรือควบคุมการใช้สารแต่ไม่สำเร็จ' },
+      { id: 'sud_time_spent', cat: 'substance', en: '3. Great deal of time spent obtaining, using, or recovering from substance', th: '3. เสียเวลามากกับการหาสาร การเสพ และการฟื้นตัวจากฤทธิ์สาร' },
+      { id: 'sud_craving', cat: 'substance', en: '4. Craving or strong urge to use the substance', th: '4. มีความอยากหรือแรงกระตุ้นอย่างมากที่จะใช้สาร' },
+      { id: 'sud_role_impairment', cat: 'substance', en: '5. Failure to fulfill major role obligations at work, school, or home', th: '5. ใช้สารซ้ำๆ จนบกพร่องในหน้าที่การงาน การเรียน หรือครอบครัว' },
+      { id: 'sud_social_problems', cat: 'substance', en: '6. Continued use despite persistent social/interpersonal problems', th: '6. ใช้สารต่อเนื่องแม้เกิดปัญหาความสัมพันธ์หรือปัญหาสังคม' },
+      { id: 'sud_activities_given_up', cat: 'substance', en: '7. Important social, occupational, or recreational activities given up/reduced', th: '7. ลดหรือยกเลิกกิจกรรมสำคัญทางสังคม การงาน หรือพักผ่อนเพราะสาร' },
+      { id: 'sud_hazardous_use', cat: 'substance', en: '8. Recurrent use in physically hazardous situations', th: '8. ใช้สารซ้ำๆ ในสถานการณ์ที่เป็นอันตรายต่อร่างกาย' },
+      { id: 'sud_continued_harm', cat: 'substance', en: '9. Continued use despite knowing physical/psychological harm caused by it', th: '9. ยังคงใช้สารต่อไปแม้รู้ว่าก่อปัญหาสุขภาพกายหรือใจ' },
+      { id: 'sud_tolerance', cat: 'substance', en: '10. Tolerance (need increased dose or diminished effect at same dose)', th: '10. อาการดื้อยา (ต้องเพิ่มปริมาณสารหรือฤทธิ์ลดลงเมื่อใช้เท่าเดิม)' },
+      { id: 'sud_withdrawal', cat: 'substance', en: '11. Withdrawal syndrome or using substance to relieve withdrawal', th: '11. อาการขาดยา/ถอนยา หรือใช้สารเพื่อบรรเทาอาการขาดยา' },
+      { id: 'acute_intox_withdrawal', cat: 'substance', en: 'Acute substance intoxication or withdrawal signs (tremor, tachycardia, hallucinations, etc.)', th: 'อาการมึนเมาหรือถอนยาเฉียบพลัน (สั่น ใจสั่น เหงื่อแตก ประสาทหลอน ชัก)' },
 
-      // --- 11. GENDER & SEXUAL ---
-      { id: 'gender_incongruence', cat: 'gender_sexual', en: 'Marked incongruence between experienced/expressed gender & assigned gender', th: 'รู้สึกขัดแย้งระหว่างเพศที่แสดงออกกับเพศกำเนิดอย่างชัดเจน' },
-      { id: 'gender_desire_change', cat: 'gender_sexual', en: 'Strong desire to alter sex traits & live/be treated as another gender with distress', th: 'ต้องการเปลี่ยนแปลงลักษณะทางเพศและใช้ชีวิตเป็นอีกเพศหนึ่งร่วมกับความทุกข์ใจ' },
-      { id: 'male_low_desire', cat: 'gender_sexual', en: 'Persistently deficient/absent sexual fantasies and desire (Male)', th: 'ความปรารถนาและจินตนาการทางเพศน้อยผิดปกติหรือไม่มีเลย (ชาย)' },
-      { id: 'female_low_interest', cat: 'gender_sexual', en: 'Absent/reduced sexual interest, fantasies, initiation, or genital arousal (Female)', th: 'ขาดความสนใจ จินตนาการ การตอบรับ หรือการตื่นตัวทางเพศ (หญิง)' },
-      { id: 'paraphilic_arousal', cat: 'gender_sexual', en: 'Recurrent intense atypical sexual arousal (Voyeuristic, Exhibitionistic, Frotteuristic, Sadism/Masochism, Pedophilic, Fetishistic, Transvestic)', th: 'มีอารมณ์ทางเพศจากกิจกรรมหรือเป้าหมายที่เบี่ยงเบนเป็นประจำจนก่ออันตราย/ผิดกฎหมาย' }
+      // Gender Dysphoria, Sexual Dysfunctions & Paraphilias
+      { id: 'gender_incongruence', cat: 'gender_sexual', en: 'Marked incongruence between experienced/expressed gender and assigned gender', th: 'รู้สึกขัดแย้งอึดอัดระหว่างเพศที่แสดงออกกับเพศกำเนิดที่ถูกกำหนดมา' },
+      { id: 'gender_desire_change', cat: 'gender_sexual', en: 'Strong desire to change primary/secondary sex characteristics & live as another gender', th: 'ต้องการเปลี่ยนแปลงลักษณะทางเพศและใช้ชีวิตเป็นอีกเพศหนึ่ง' },
+      { id: 'male_low_desire', cat: 'gender_sexual', en: 'Persistently deficient/absent sexual fantasies and desire in males', th: 'จินตนาการ ความปรารถนา และกิจกรรมทางเพศน้อยมากหรือไม่มีเลยในเพศชาย' },
+      { id: 'female_low_interest', cat: 'gender_sexual', en: 'Reduced sexual interest, fantasies, initiation, or genital arousal in females (≥ 3)', th: 'ขาดความสนใจ จินตนาการ การเข้าหา หรือการตื่นตัวทางเพศในเพศหญิง (≥ 3 ข้อ)' },
+      { id: 'paraphilic_arousal', cat: 'gender_sexual', en: 'Recurrent intense atypical sexual arousal causing harm, non-consent, or legal offense', th: 'อารมณ์ตื่นเต้นทางเพศแบบเบี่ยงเบนต่อเนื่องจนเกิดอันตราย/ผิดกฎหมาย/ไม่ยินยอม' }
     ];
 
     const SYMPTOM_MAP = Object.fromEntries(SYMPTOMS.map(s => [s.id, s]));
 
     /**
      * ============================================================================
-     * 3. COMPREHENSIVE DISORDER DATABASE (50+ CLINICAL ENTITIES)
+     * 3. DISORDER KNOWLEDGE BASE (45+ DISORDERS WITH EXACT PERIOD & PDF ANCHORS)
      * ============================================================================
      */
     const DISORDERS = [
-      // ==================== CORE / NEUROCOGNITIVE ====================
-      {
-        id: 'delirium',
+      { id: 'delirium',
         nameEn: 'Delirium',
         nameTh: 'ภาวะเพ้อสับสนเฉียบพลัน',
         cat: 'symptomatology',
+        pdfPage: 15,
+        pdfRange: 'p. 15',
         criteria: ['acute_confusion_delirium', 'hallucinations', 'poor_concentration'],
         required: ['acute_confusion_delirium'],
         minCount: 1,
         periodText: 'Acute onset (hours to days), fluctuating course',
-        checkPeriod: (st) => ['lt_1d', '1d_1m'].includes(st.duration) || st.flags.has('flag_substance_med')
+        checkPeriod: (st) => ['lt_1d', '1d_3d', '4d_6d', '1w_2w'].includes(st.duration) || st.flags.has('flag_substance_med')
           ? { met: true, reason: 'Acute fluctuating disturbance of consciousness/orientation.' }
           : { met: false, reason: 'Delirium develops rapidly (hours to days) and fluctuates; evaluate for medical/substance etiology.' },
         etiology: 'Acute medical illness, infection, metabolic imbalance, substance intoxication/withdrawal, or medication toxicity.',
@@ -778,6 +1004,8 @@
         nameEn: 'Organic Amnesia / Dementia (Neurocognitive)',
         nameTh: 'ภาวะความจำเสื่อมจากสมอง / สมองเสื่อม',
         cat: 'symptomatology',
+        pdfPage: 16,
+        pdfRange: 'p. 16',
         criteria: ['organic_memory_decline', 'poor_concentration', 'acute_confusion_delirium'],
         required: ['organic_memory_decline'],
         minCount: 1,
@@ -794,6 +1022,8 @@
         nameEn: 'Intellectual Disability',
         nameTh: 'ภาวะบกพร่องทางสติปัญญา',
         cat: 'symptomatology',
+        pdfPage: 17,
+        pdfRange: 'p. 17',
         criteria: ['intellectual_deficit_18'],
         required: ['intellectual_deficit_18'],
         minCount: 1,
@@ -812,6 +1042,8 @@
         nameEn: 'Generalized Anxiety Disorder (GAD)',
         nameTh: 'โรควิตกกังวลทั่วไป',
         cat: 'anxiety',
+        pdfPage: 24,
+        pdfRange: 'pp. 24–25',
         criteria: ['excessive_worry', 'restlessness', 'fatigue_low_energy', 'poor_concentration', 'muscle_tension', 'sleep_disturbance', 'autonomic_arousal'],
         required: ['excessive_worry'],
         minCount: 3,
@@ -830,13 +1062,15 @@
         nameEn: 'Panic Disorder',
         nameTh: 'โรคแพนิค',
         cat: 'anxiety',
+        pdfPage: 26,
+        pdfRange: 'pp. 26–29',
         criteria: ['panic_attacks', 'autonomic_arousal', 'fear_dying_control', 'agoraphobia_avoidance'],
         required: ['panic_attacks'],
         minCount: 2,
         periodText: 'Recurrent attacks + ≥ 1 mo anticipatory worry',
         checkPeriod: (st) => {
           if (st.flags.has('flag_substance_med')) return { met: false, excluded: true, exclusionReason: 'Rule out substance intoxication or cardiopulmonary/endocrine disorder.' };
-          if (['1m_6m', 'gte_3m', 'gte_6m', 'past_12m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 month with recurrent attacks/worry satisfied.' };
+          if (['1m_3m', '3m_6m', 'gte_6m', 'past_12m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 month with recurrent attacks/worry satisfied.' };
           return { met: false, reason: 'Requires recurrent unexpected panic attacks plus ≥ 1 month of worry about future attacks or avoidance.' };
         },
         etiology: 'Norepinephrine/Serotonin dysregulation, CO₂ sensitivity, interoceptive conditioning, and major life losses.',
@@ -848,6 +1082,8 @@
         nameEn: 'Agoraphobia',
         nameTh: 'โรคกลัวที่โล่งหรือสถานที่ที่หนีลำบาก',
         cat: 'anxiety',
+        pdfPage: 27,
+        pdfRange: 'p. 27',
         criteria: ['agoraphobia_avoidance', 'panic_attacks', 'autonomic_arousal'],
         required: ['agoraphobia_avoidance'],
         minCount: 1,
@@ -864,6 +1100,8 @@
         nameEn: 'Specific Phobia',
         nameTh: 'โรคกลัวแบบเฉพาะเจาะจง',
         cat: 'anxiety',
+        pdfPage: 30,
+        pdfRange: 'pp. 30–35',
         criteria: ['specific_fear', 'autonomic_arousal'],
         required: ['specific_fear'],
         minCount: 1,
@@ -880,6 +1118,8 @@
         nameEn: 'Social Anxiety Disorder (Social Phobia)',
         nameTh: 'โรคกลัวการเข้าสังคม',
         cat: 'anxiety',
+        pdfPage: 31,
+        pdfRange: 'pp. 31, 33',
         criteria: ['social_scrutiny_fear', 'autonomic_arousal', 'rejection_hypersensitivity'],
         required: ['social_scrutiny_fear'],
         minCount: 1,
@@ -896,10 +1136,12 @@
         nameEn: 'Obsessive-Compulsive Disorder (OCD)',
         nameTh: 'โรคย้ำคิดย้ำทำ',
         cat: 'anxiety',
+        pdfPage: 36,
+        pdfRange: 'pp. 36–38',
         criteria: ['obsessions', 'compulsions'],
         minCount: 1,
         periodText: 'Time-consuming (>1 hr/day) & distressing cycle',
-        checkPeriod: (st) => (st.symptoms.has('obsessions') && st.symptoms.has('compulsions')) || ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration)
+        checkPeriod: (st) => (st.symptoms.has('obsessions') && st.symptoms.has('compulsions')) || ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration)
           ? { met: true, reason: 'Obsession-compulsion cycle causing distress/impairment.' }
           : { met: false, reason: 'Confirm obsessions and/or compulsions are time-consuming (>1 hr/day) or cause significant daily distress.' },
         etiology: 'Prefrontal cortex & cortico-striatal circuitry abnormality, Serotonin/GABA imbalance, genetics, and maladaptive appraisals.',
@@ -911,6 +1153,8 @@
         nameEn: 'Hoarding Disorder',
         nameTh: 'โรคเก็บสะสมของ',
         cat: 'anxiety',
+        pdfPage: 36,
+        pdfRange: 'p. 36',
         criteria: ['hoarding_behavior', 'obsessions', 'compulsions'],
         required: ['hoarding_behavior'],
         minCount: 1,
@@ -927,11 +1171,13 @@
         nameEn: 'Adjustment Disorder',
         nameTh: 'ภาวะปรับตัวผิดปกติ',
         cat: 'anxiety',
+        pdfPage: 39,
+        pdfRange: 'pp. 39–41',
         criteria: ['stressor_maladjustment', 'excessive_worry', 'depressed_mood', 'restlessness'],
         required: ['stressor_maladjustment'],
         minCount: 2,
         periodText: 'Onset within 3 mo of stressor; lasts < 6 mo after stressor ends',
-        checkPeriod: (st) => ['1d_1m', 'gte_2w', '1m_6m', 'gte_3m'].includes(st.duration)
+        checkPeriod: (st) => ['1d_3d', '4d_6d', '1w_2w', '2w_1m', '1m_3m', '3m_6m'].includes(st.duration)
           ? { met: true, reason: 'Timeline fits post-stressor maladjustment.' }
           : { met: false, reason: 'Develops within 3 months of stressor and resolves within 6 months once stressor ends.' },
         etiology: 'Acute/chronic life stressor interacting with psychological vulnerability or medical illness.',
@@ -943,11 +1189,13 @@
         nameEn: 'Acute Stress Disorder',
         nameTh: 'ภาวะเครียดเฉียบพลันหลังเหตุการณ์วิกฤติ',
         cat: 'anxiety',
+        pdfPage: 43,
+        pdfRange: 'pp. 42–43',
         criteria: ['trauma_exposure', 'flashbacks_nightmares', 'trauma_avoidance_numbing', 'restlessness', 'sleep_disturbance'],
         required: ['trauma_exposure'],
         minCount: 3,
         periodText: '3 days to < 1 month post-trauma',
-        checkPeriod: (st) => ['1d_1m', 'gte_4d', 'gte_1w', 'gte_2w'].includes(st.duration)
+        checkPeriod: (st) => ['1d_3d', '4d_6d', '1w_2w', '2w_1m'].includes(st.duration)
           ? { met: true, reason: 'Duration < 1 month post-trauma fits Acute Stress Disorder.' }
           : { met: false, reason: 'Acute Stress Disorder lasts 3 days to < 1 month; if > 1 month, evaluate for PTSD.' },
         etiology: 'Immediate neurobiological & psychological crisis response to severe trauma.',
@@ -959,11 +1207,13 @@
         nameEn: 'Post-Traumatic Stress Disorder (PTSD)',
         nameTh: 'โรคเครียดหลังผ่านเหตุการณ์ร้ายแรง',
         cat: 'anxiety',
+        pdfPage: 42,
+        pdfRange: 'pp. 42–47',
         criteria: ['trauma_exposure', 'flashbacks_nightmares', 'trauma_avoidance_numbing', 'restlessness', 'sleep_disturbance', 'poor_concentration'],
         required: ['trauma_exposure'],
         minCount: 3,
         periodText: '> 1 month post-trauma',
-        checkPeriod: (st) => ['1m_6m', 'gte_3m', 'gte_6m', 'past_12m'].includes(st.duration)
+        checkPeriod: (st) => ['1m_3m', '3m_6m', 'gte_6m', 'past_12m'].includes(st.duration)
           ? { met: true, reason: 'Duration > 1 month post-trauma satisfied.' }
           : { met: false, reason: 'Requires persistent trauma symptoms for > 1 month (if < 1 month, consider Acute Stress Disorder).' },
         etiology: 'Hyperactive Amygdala & HPA axis (cortisol imbalance), smaller Hippocampus (fragmented memory retrieval), Prefrontal dysregulation, and low resilience.',
@@ -977,6 +1227,8 @@
         nameEn: 'Major Depressive Disorder (MDD)',
         nameTh: 'โรคซึมเศร้า',
         cat: 'mood',
+        pdfPage: 57,
+        pdfRange: 'pp. 56–58',
         criteria: ['depressed_mood', 'anhedonia', 'appetite_weight_change', 'sleep_disturbance', 'psychomotor_change', 'fatigue_low_energy', 'poor_concentration', 'worthlessness_guilt', 'suicidal_ideation', 'suicidal_plan', 'suicide_attempt'],
         minCount: 5,
         customCheck: (st) => st.symptoms.has('depressed_mood') || st.symptoms.has('anhedonia'),
@@ -988,7 +1240,7 @@
           }
           if (st.flags.has('flag_substance_med')) return { met: false, excluded: true, exclusionReason: 'Rule out substance/medication or medical condition.' };
           if (st.symptoms.has('elevated_irritable_mood')) return { met: false, excluded: true, exclusionReason: 'Elevated/manic mood present — evaluate for Bipolar Disorder.' };
-          if (['gte_2w', '1m_6m', 'gte_3m', 'gte_6m', 'past_12m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 2 weeks satisfied.' };
+          if (['2w_1m', '1m_3m', '3m_6m', 'gte_6m', 'past_12m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 2 weeks satisfied.' };
           return { met: false, reason: 'Requires ≥ 5 symptoms for at least 2 consecutive weeks.' };
         },
         etiology: 'Genetics (>50% in identical twins), Serotonin/Norepinephrine/Dopamine deficits, Left Prefrontal Cortex hypoactivity, Learned Helplessness, irrational cognitive distortions, and life crises.',
@@ -1000,11 +1252,13 @@
         nameEn: 'Postpartum Depression (Peripartum MDD)',
         nameTh: 'ภาวะซึมเศร้าหลังคลอด',
         cat: 'mood',
+        pdfPage: 59,
+        pdfRange: 'pp. 54, 59',
         criteria: ['postpartum_onset', 'depressed_mood', 'anhedonia', 'fatigue_low_energy', 'sleep_disturbance', 'worthlessness_guilt', 'suicidal_ideation'],
         required: ['postpartum_onset'],
         minCount: 3,
         periodText: '≥ 2 weeks following childbirth',
-        checkPeriod: (st) => ['gte_2w', '1m_6m', 'gte_3m', 'gte_6m'].includes(st.duration)
+        checkPeriod: (st) => ['2w_1m', '1m_3m', '3m_6m', 'gte_6m'].includes(st.duration)
           ? { met: true, reason: 'Postpartum onset ≥ 2 weeks satisfied.' }
           : { met: false, reason: 'Differentiate from transient baby blues (< 2 wks); requires ≥ 2 weeks of depressive symptoms.' },
         etiology: 'Abrupt postpartum hormonal shifts (affecting 10–15% of women), sleep deprivation, and psychosocial stress.',
@@ -1016,13 +1270,15 @@
         nameEn: 'Bipolar I Disorder (Manic Episode)',
         nameTh: 'โรคอารมณ์สองขั้ว ชนิดที่ 1 (ระยะแมเนีย)',
         cat: 'mood',
+        pdfPage: 69,
+        pdfRange: 'pp. 68–71',
         criteria: ['elevated_irritable_mood', 'grandiosity', 'decreased_need_sleep', 'pressured_speech', 'racing_thoughts', 'distractibility', 'increased_goal_activity', 'risky_behavior'],
         required: ['elevated_irritable_mood'],
         minCount: 4,
         periodText: '≥ 1 week (or hospitalization / psychosis)',
         checkPeriod: (st) => {
           if (st.flags.has('flag_substance_med')) return { met: false, excluded: true, exclusionReason: 'Rule out stimulant/substance-induced mania.' };
-          if (['gte_1w', 'gte_2w', '1m_6m', 'gte_3m', 'gte_6m'].includes(st.duration) || st.symptoms.has('delusions') || st.symptoms.has('hallucinations')) {
+          if (['1w_2w', '2w_1m', '1m_3m', '3m_6m', 'gte_6m'].includes(st.duration) || st.symptoms.has('delusions') || st.symptoms.has('hallucinations')) {
             return { met: true, reason: 'Duration ≥ 1 week (or psychotic features) met for Mania.' };
           }
           return { met: false, reason: 'Manic episode requires ≥ 1 week of severe impairment (or any duration if hospitalized/psychotic).' };
@@ -1036,13 +1292,15 @@
         nameEn: 'Bipolar II Disorder (Hypomania + Depression)',
         nameTh: 'โรคอารมณ์สองขั้ว ชนิดที่ 2 (ไฮโปแมเนีย + ซึมเศร้า)',
         cat: 'mood',
+        pdfPage: 70,
+        pdfRange: 'pp. 70–71',
         criteria: ['elevated_irritable_mood', 'grandiosity', 'decreased_need_sleep', 'pressured_speech', 'racing_thoughts', 'distractibility', 'increased_goal_activity', 'depressed_mood', 'anhedonia'],
         required: ['elevated_irritable_mood'],
         minCount: 4,
         periodText: 'Hypomania ≥ 4 days + Depression ≥ 2 weeks',
         checkPeriod: (st) => {
           if (st.symptoms.has('delusions') || st.symptoms.has('hallucinations')) return { met: false, excluded: true, exclusionReason: 'Psychosis defines Bipolar I Mania rather than Hypomania.' };
-          if (st.duration === 'gte_4d' || (['gte_2w', '1m_6m', 'gte_3m', 'gte_6m'].includes(st.duration) && (st.symptoms.has('depressed_mood') || st.symptoms.has('anhedonia')))) {
+          if (st.duration === '4d_6d' || (['2w_1m', '1m_3m', '3m_6m', 'gte_6m'].includes(st.duration) && (st.symptoms.has('depressed_mood') || st.symptoms.has('anhedonia')))) {
             return { met: true, reason: 'Hypomanic threshold (≥ 4 days) / depressive history aligned.' };
           }
           return { met: false, reason: 'Requires Hypomanic episode (≥ 4 days, no psychosis/hospitalization) AND Major Depressive episode (≥ 2 weeks).' };
@@ -1056,6 +1314,8 @@
         nameEn: 'Cyclothymic Disorder',
         nameTh: 'โรคอารมณ์แปรปรวนไซโคลไทเมีย',
         cat: 'mood',
+        pdfPage: 70,
+        pdfRange: 'pp. 51, 70',
         criteria: ['chronic_mood_fluctuation', 'elevated_irritable_mood', 'depressed_mood'],
         required: ['chronic_mood_fluctuation'],
         minCount: 1,
@@ -1072,6 +1332,8 @@
         nameEn: 'Bereavement (Normal Grief — Differential)',
         nameTh: 'ภาวะความเศร้าโศกเสียใจจากการสูญเสีย',
         cat: 'mood',
+        pdfPage: 64,
+        pdfRange: 'pp. 64–66',
         criteria: ['depressed_mood', 'sleep_disturbance', 'appetite_weight_change', 'fatigue_low_energy'],
         minCount: 1,
         flagBoost: 'flag_bereavement',
@@ -1094,12 +1356,14 @@
         nameEn: 'Brief Psychotic Disorder',
         nameTh: 'โรคจิตเฉียบพลัน',
         cat: 'psychosis',
+        pdfPage: 152,
+        pdfRange: 'pp. 151–152',
         criteria: ['delusions', 'hallucinations', 'disorganized_speech', 'disorganized_catatonic_behavior'],
         minCount: 1,
         periodText: '≥ 1 day and < 1 month',
         checkPeriod: (st) => {
           if (st.flags.has('flag_substance_med')) return { met: false, excluded: true, exclusionReason: 'Substance/medical cause flagged — see Substance/Medical-Induced Psychotic Disorder.' };
-          if (['1d_1m', 'gte_4d', 'gte_1w', 'gte_2w'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 day and < 1 month met.' };
+          if (['1d_3d', '4d_6d', '1w_2w', '2w_1m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 day and < 1 month met.' };
           return { met: false, reason: 'Strictly requires duration ≥ 1 day and < 1 month with full return to baseline.' };
         },
         etiology: 'Often precipitated by acute severe stress or trauma with good premorbid functioning.',
@@ -1111,12 +1375,14 @@
         nameEn: 'Schizophreniform Disorder',
         nameTh: 'โรคจิตเภทระยะสั้น (Schizophreniform)',
         cat: 'psychosis',
+        pdfPage: 153,
+        pdfRange: 'pp. 151, 153',
         criteria: ['delusions', 'hallucinations', 'disorganized_speech', 'disorganized_catatonic_behavior', 'negative_symptoms'],
         minCount: 2,
         periodText: '≥ 1 month and < 6 months',
         checkPeriod: (st) => {
           if (st.flags.has('flag_substance_med')) return { met: false, excluded: true, exclusionReason: 'Rule out substance/medical-induced psychosis.' };
-          if (['1m_6m', 'gte_3m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 month and < 6 months met.' };
+          if (['1m_3m', '3m_6m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 month and < 6 months met.' };
           return { met: false, reason: 'Requires Schizophrenia-like symptoms lasting ≥ 1 month but < 6 months.' };
         },
         etiology: 'Similar neurobiological vulnerability to Schizophrenia (dopamine dysregulation, genetics).',
@@ -1128,6 +1394,8 @@
         nameEn: 'Schizophrenia',
         nameTh: 'โรคจิตเภท',
         cat: 'psychosis',
+        pdfPage: 140,
+        pdfRange: 'pp. 140–150',
         criteria: ['delusions', 'hallucinations', 'disorganized_speech', 'disorganized_catatonic_behavior', 'negative_symptoms', 'poor_insight_psychosis'],
         minCount: 2,
         periodText: '≥ 6 months (Active + Residual phases)',
@@ -1145,6 +1413,8 @@
         nameEn: 'Delusional Disorder',
         nameTh: 'โรคจิตหลงผิด',
         cat: 'psychosis',
+        pdfPage: 154,
+        pdfRange: 'pp. 151, 154',
         criteria: ['delusions'],
         required: ['delusions'],
         minCount: 1,
@@ -1154,7 +1424,7 @@
           if (st.symptoms.has('disorganized_speech') || st.symptoms.has('disorganized_catatonic_behavior') || st.symptoms.has('negative_symptoms')) {
             return { met: false, excluded: true, exclusionReason: 'Disorganized speech/behavior or negative symptoms indicate Schizophrenia spectrum instead.' };
           }
-          if (['1m_6m', 'gte_3m', 'gte_6m', 'past_12m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 month with isolated delusions met.' };
+          if (['1m_3m', '3m_6m', 'gte_6m', 'past_12m'].includes(st.duration)) return { met: true, reason: 'Duration ≥ 1 month with isolated delusions met.' };
           return { met: false, reason: 'Requires ≥ 1 month of prominent delusions with otherwise preserved daily functioning.' };
         },
         etiology: 'Neurochemical & cognitive attribution biases without widespread cognitive disorganization.',
@@ -1166,6 +1436,8 @@
         nameEn: 'Schizoaffective Disorder',
         nameTh: 'โรคจิตเภทอารมณ์แปรปรวน',
         cat: 'psychosis',
+        pdfPage: 155,
+        pdfRange: 'pp. 151, 155',
         criteria: ['delusions', 'hallucinations', 'disorganized_speech', 'depressed_mood', 'elevated_irritable_mood'],
         minCount: 2,
         flagBoost: 'flag_psychosis_2w_no_mood',
@@ -1187,6 +1459,8 @@
         nameEn: 'Substance / Medical-Induced Psychotic Disorder',
         nameTh: 'ภาวะโรคจิตจากสารเสพติด ยา หรือโรคทางกาย',
         cat: 'psychosis',
+        pdfPage: 151,
+        pdfRange: 'pp. 139, 151',
         criteria: ['delusions', 'hallucinations', 'acute_intox_withdrawal'],
         minCount: 1,
         flagBoost: 'flag_substance_med',
@@ -1205,6 +1479,8 @@
         nameEn: 'Somatic Symptom Disorder',
         nameTh: 'โรคอาการทางกาย (Somatic Symptom Disorder)',
         cat: 'somatic',
+        pdfPage: 83,
+        pdfRange: 'pp. 83–85',
         criteria: ['distressing_somatic_symptoms', 'excessive_health_worry'],
         required: ['distressing_somatic_symptoms'],
         minCount: 2,
@@ -1223,6 +1499,8 @@
         nameEn: 'Illness Anxiety Disorder (Hypochondriasis)',
         nameTh: 'โรควิตกกังวลเกี่ยวกับความเจ็บป่วย',
         cat: 'somatic',
+        pdfPage: 86,
+        pdfRange: 'pp. 86–87',
         criteria: ['excessive_health_worry'],
         required: ['excessive_health_worry'],
         minCount: 1,
@@ -1241,6 +1519,8 @@
         nameEn: 'Conversion Disorder (Functional Neurological Symptom)',
         nameTh: 'โรคคอนเวอร์ชัน (อาการทางระบบประสาทจากจิตใจ)',
         cat: 'somatic',
+        pdfPage: 88,
+        pdfRange: 'pp. 88–91',
         criteria: ['neurological_conversion', 'stressor_maladjustment'],
         required: ['neurological_conversion'],
         minCount: 1,
@@ -1258,6 +1538,8 @@
         nameEn: 'Factitious Disorder (Imposed on Self / Another)',
         nameTh: 'โรคแกล้งป่วยเพื่อบทบาทผู้ป่วย (Factitious Disorder)',
         cat: 'somatic',
+        pdfPage: 92,
+        pdfRange: 'pp. 92–93',
         criteria: ['distressing_somatic_symptoms', 'excessive_health_worry'],
         minCount: 0,
         flagBoost: 'flag_factitious',
@@ -1274,6 +1556,8 @@
         nameEn: 'Psychological Factors Affecting Other Medical Conditions',
         nameTh: 'ปัจจัยทางจิตใจที่มีผลต่อโรคทางกาย (Psychosomatic)',
         cat: 'somatic',
+        pdfPage: 94,
+        pdfRange: 'pp. 94–97',
         criteria: ['psych_worsens_medical', 'excessive_worry'],
         required: ['psych_worsens_medical'],
         minCount: 1,
@@ -1288,6 +1572,8 @@
         nameEn: 'Body Dysmorphic Disorder (BDD)',
         nameTh: 'โรคไม่พึงพอใจในรูปร่างหน้าตาของตนเอง',
         cat: 'somatic',
+        pdfPage: 98,
+        pdfRange: 'p. 98',
         criteria: ['bdd_flaw_preoccupation', 'obsessions', 'compulsions'],
         required: ['bdd_flaw_preoccupation'],
         minCount: 1,
@@ -1302,6 +1588,8 @@
         nameEn: 'Malingering (Non-Disorder Differential)',
         nameTh: 'การแสร้งป่วยเพื่อผลประโยชน์ (Malingering)',
         cat: 'somatic',
+        pdfPage: 99,
+        pdfRange: 'pp. 99–100',
         criteria: ['distressing_somatic_symptoms', 'disregard_rules_remorse'],
         minCount: 0,
         flagBoost: 'flag_malingering',
@@ -1320,6 +1608,8 @@
         nameEn: 'Paranoid Personality Disorder (Cluster A)',
         nameTh: 'บุคลิกภาพผิดปกติแบบหวาดระแวง',
         cat: 'personality',
+        pdfPage: 113,
+        pdfRange: 'p. 113',
         criteria: ['pervasive_distrust'],
         required: ['pervasive_distrust'],
         minCount: 1,
@@ -1336,6 +1626,8 @@
         nameEn: 'Schizoid Personality Disorder (Cluster A)',
         nameTh: 'บุคลิกภาพผิดปกติแบบแยกตัว (Schizoid)',
         cat: 'personality',
+        pdfPage: 114,
+        pdfRange: 'p. 114',
         criteria: ['social_detachment_cold', 'negative_symptoms'],
         required: ['social_detachment_cold'],
         minCount: 1,
@@ -1355,6 +1647,8 @@
         nameEn: 'Schizotypal Personality Disorder (Cluster A)',
         nameTh: 'บุคลิกภาพผิดปกติแบบแปลกแยก (Schizotypal)',
         cat: 'personality',
+        pdfPage: 115,
+        pdfRange: 'p. 115',
         criteria: ['magical_thinking_eccentric', 'pervasive_distrust', 'social_scrutiny_fear'],
         required: ['magical_thinking_eccentric'],
         minCount: 1,
@@ -1374,6 +1668,8 @@
         nameEn: 'Antisocial Personality Disorder (Cluster B)',
         nameTh: 'บุคลิกภาพผิดปกติแบบต่อต้านสังคม',
         cat: 'personality',
+        pdfPage: 116,
+        pdfRange: 'pp. 116, 124',
         criteria: ['disregard_rules_remorse', 'impulsive_self_damage'],
         required: ['disregard_rules_remorse'],
         minCount: 1,
@@ -1391,6 +1687,8 @@
         nameEn: 'Borderline Personality Disorder (Cluster B)',
         nameTh: 'บุคลิกภาพผิดปกติแบบก้ำกึ่ง (Borderline)',
         cat: 'personality',
+        pdfPage: 118,
+        pdfRange: 'p. 118',
         criteria: ['abandonment_fear', 'rapid_mood_instability', 'impulsive_self_damage', 'suicidal_ideation', 'suicide_attempt'],
         minCount: 2,
         periodText: 'Enduring since adolescence (mood shifts in hrs/days)',
@@ -1406,6 +1704,8 @@
         nameEn: 'Histrionic Personality Disorder (Cluster B)',
         nameTh: 'บุคลิกภาพผิดปกติแบบเรียกร้องความสนใจ (Histrionic)',
         cat: 'personality',
+        pdfPage: 121,
+        pdfRange: 'p. 121',
         criteria: ['attention_seeking_dramatic', 'rapid_mood_instability'],
         required: ['attention_seeking_dramatic'],
         minCount: 1,
@@ -1422,6 +1722,8 @@
         nameEn: 'Narcissistic Personality Disorder (Cluster B)',
         nameTh: 'บุคลิกภาพผิดปกติแบบหลงตนเอง',
         cat: 'personality',
+        pdfPage: 122,
+        pdfRange: 'pp. 122, 124',
         criteria: ['narcissistic_entitlement', 'grandiosity'],
         required: ['narcissistic_entitlement'],
         minCount: 1,
@@ -1438,6 +1740,8 @@
         nameEn: 'Avoidant Personality Disorder (Cluster C)',
         nameTh: 'บุคลิกภาพผิดปกติแบบหลีกเลี่ยง',
         cat: 'personality',
+        pdfPage: 125,
+        pdfRange: 'p. 125',
         criteria: ['rejection_hypersensitivity', 'social_scrutiny_fear'],
         required: ['rejection_hypersensitivity'],
         minCount: 1,
@@ -1454,6 +1758,8 @@
         nameEn: 'Dependent Personality Disorder (Cluster C)',
         nameTh: 'บุคลิกภาพผิดปกติแบบพึ่งพา',
         cat: 'personality',
+        pdfPage: 127,
+        pdfRange: 'p. 127',
         criteria: ['excessive_dependency', 'abandonment_fear'],
         required: ['excessive_dependency'],
         minCount: 1,
@@ -1470,6 +1776,8 @@
         nameEn: 'Obsessive-Compulsive Personality Disorder (Cluster C)',
         nameTh: 'บุคลิกภาพผิดปกติแบบย้ำคิดย้ำทำ (OCPD)',
         cat: 'personality',
+        pdfPage: 129,
+        pdfRange: 'p. 129',
         criteria: ['rigid_perfectionism'],
         required: ['rigid_perfectionism'],
         minCount: 1,
@@ -1488,6 +1796,8 @@
         nameEn: 'Dissociative Identity Disorder (DID)',
         nameTh: 'โรคหลายอัตลักษณ์',
         cat: 'dissociative',
+        pdfPage: 132,
+        pdfRange: 'p. 132',
         criteria: ['multiple_identities', 'dissociative_amnesia_sym', 'trauma_exposure'],
         required: ['multiple_identities'],
         minCount: 1,
@@ -1502,6 +1812,8 @@
         nameEn: 'Dissociative Amnesia (incl. Fugue)',
         nameTh: 'โรคลืมจากสาเหตุทางจิตใจ',
         cat: 'dissociative',
+        pdfPage: 133,
+        pdfRange: 'pp. 16, 133',
         criteria: ['dissociative_amnesia_sym', 'trauma_exposure'],
         required: ['dissociative_amnesia_sym'],
         minCount: 1,
@@ -1518,6 +1830,8 @@
         nameEn: 'Depersonalization / Derealization Disorder',
         nameTh: 'โรคความรู้สึกไม่จริง (หลุดจากร่าง/สิ่งรอบตัวไม่จริง)',
         cat: 'dissociative',
+        pdfPage: 134,
+        pdfRange: 'p. 134',
         criteria: ['depersonalization_derealization'],
         required: ['depersonalization_derealization'],
         minCount: 1,
@@ -1536,6 +1850,8 @@
         nameEn: 'Anorexia Nervosa',
         nameTh: 'โรคคลั่งผอม (Anorexia Nervosa)',
         cat: 'eating',
+        pdfPage: 167,
+        pdfRange: 'pp. 167–169',
         criteria: ['energy_restriction', 'fear_weight_gain', 'binge_eating', 'compensatory_purging'],
         required: ['energy_restriction', 'fear_weight_gain'],
         minCount: 2,
@@ -1543,7 +1859,7 @@
         calculatorType: 'anorexia_bmi',
         periodText: 'Subtypes evaluated over past 3 months + Low BMI',
         checkPeriod: (st) => {
-          if (st.flags.has('flag_low_bmi') && ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration)) {
+          if (st.flags.has('flag_low_bmi') && ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration)) {
             return { met: true, reason: 'Low BMI + ≥ 3-month subtype window satisfied.' };
           }
           if (st.flags.has('flag_low_bmi')) return { met: false, reason: 'Low BMI confirmed; evaluate Restricting vs. Binge-Eating/Purging subtype over past 3 months.' };
@@ -1558,13 +1874,15 @@
         nameEn: 'Bulimia Nervosa',
         nameTh: 'โรคล้วงคอ / กินจุแล้วขับออก (Bulimia Nervosa)',
         cat: 'eating',
+        pdfPage: 170,
+        pdfRange: 'pp. 170–172',
         criteria: ['binge_eating', 'compensatory_purging', 'fear_weight_gain'],
         required: ['binge_eating', 'compensatory_purging'],
         minCount: 2,
         calculatorType: 'bulimia_freq',
         periodText: '≥ 1x / week for ≥ 3 months',
         checkPeriod: (st) => {
-          const durOk = ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration);
+          const durOk = ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration);
           const freqOk = ['gte_1wk', 'gte_3wk', 'daily'].includes(st.frequency);
           if (durOk && freqOk) return { met: true, reason: 'Frequency ≥ 1x/week for ≥ 3 months satisfied.' };
           return { met: false, reason: 'Requires binge eating + compensatory behaviors at least 1x/week for ≥ 3 months.' };
@@ -1580,13 +1898,15 @@
         nameEn: 'Insomnia Disorder',
         nameTh: 'โรคนอนไม่หลับ',
         cat: 'sleep',
+        pdfPage: 205,
+        pdfRange: 'p. 205',
         criteria: ['insomnia_difficulty', 'sleep_disturbance', 'fatigue_low_energy', 'poor_concentration'],
         required: ['insomnia_difficulty'],
         minCount: 1,
         periodText: '≥ 3 nights/wk for ≥ 3 months',
         checkPeriod: (st) => {
           if (st.flags.has('flag_substance_med')) return { met: false, excluded: true, exclusionReason: 'Rule out caffeine/substance or medical cause.' };
-          const durOk = ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration);
+          const durOk = ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration);
           const freqOk = ['gte_3wk', 'daily'].includes(st.frequency);
           if (durOk && freqOk) return { met: true, reason: '≥ 3 nights/week for ≥ 3 months met.' };
           return { met: false, reason: 'Requires sleep difficulty ≥ 3 nights/week for ≥ 3 months despite adequate sleep opportunity.' };
@@ -1600,13 +1920,15 @@
         nameEn: 'Narcolepsy',
         nameTh: 'โรคลมหลับ',
         cat: 'sleep',
+        pdfPage: 206,
+        pdfRange: 'p. 206',
         criteria: ['daytime_sleep_attacks', 'cataplexy_hypocretin'],
         required: ['daytime_sleep_attacks'],
         minCount: 2,
         periodText: '≥ 3x/wk for ≥ 3 mo (+ Cataplexy 2–3x/mo)',
         checkPeriod: (st) => {
-          const durOk = ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration);
-          const freqOk = ['gte_3wk', 'cataplexy_mo', 'daily'].includes(st.frequency);
+          const durOk = ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration);
+          const freqOk = ['occasional', 'gte_3wk', 'daily'].includes(st.frequency);
           if (durOk && freqOk) return { met: true, reason: 'Chronic frequency (≥ 3x/wk for ≥ 3 mo / cataplexy) satisfied.' };
           return { met: false, reason: 'Requires irresistible sleep attacks ≥ 3x/week for > 3 months + cataplexy (≥ 2–3x/mo), hypocretin deficiency, or REM ≤ 15 min.' };
         },
@@ -1619,6 +1941,8 @@
         nameEn: 'Breathing-Related Sleep Disorders (OSA / Central / Hypoventilation)',
         nameTh: 'กลุ่มโรคการนอนหลับจากปัญหาการหายใจ',
         cat: 'sleep',
+        pdfPage: 207,
+        pdfRange: 'p. 207',
         criteria: ['snoring_apnea', 'fatigue_low_energy', 'excessive_sleepiness_7h'],
         required: ['snoring_apnea'],
         minCount: 1,
@@ -1633,12 +1957,14 @@
         nameEn: 'Hypersomnolence Disorder',
         nameTh: 'โรคนอนมากผิดปกติ',
         cat: 'sleep',
+        pdfPage: 208,
+        pdfRange: 'p. 208',
         criteria: ['excessive_sleepiness_7h', 'fatigue_low_energy'],
         required: ['excessive_sleepiness_7h'],
         minCount: 1,
         periodText: '≥ 3x / week for ≥ 3 months (despite ≥ 7h sleep)',
         checkPeriod: (st) => {
-          const durOk = ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration);
+          const durOk = ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration);
           const freqOk = ['gte_3wk', 'daily'].includes(st.frequency);
           if (durOk && freqOk) return { met: true, reason: '≥ 3x/week for ≥ 3 months met.' };
           return { met: false, reason: 'Requires excessive sleepiness despite ≥ 7 hrs main sleep, ≥ 3x/week for ≥ 3 months.' };
@@ -1652,6 +1978,8 @@
         nameEn: 'Nightmare Disorder',
         nameTh: 'โรคฝันร้าย',
         cat: 'sleep',
+        pdfPage: 208,
+        pdfRange: 'p. 208',
         criteria: ['distressing_nightmares', 'flashbacks_nightmares'],
         required: ['distressing_nightmares'],
         minCount: 1,
@@ -1666,6 +1994,8 @@
         nameEn: 'Non-REM Sleep Arousal Disorder (Sleepwalking / Terrors)',
         nameTh: 'โรคตื่นตัวผิดปกติช่วง Non-REM (ละเมอเดิน/ฝันผวา)',
         cat: 'sleep',
+        pdfPage: 208,
+        pdfRange: 'p. 208',
         criteria: ['nrem_sleepwalking_terrors'],
         required: ['nrem_sleepwalking_terrors'],
         minCount: 1,
@@ -1680,6 +2010,8 @@
         nameEn: 'REM Sleep Behavior Disorder',
         nameTh: 'โรคความผิดปกติของพฤติกรรมขณะหลับช่วง REM',
         cat: 'sleep',
+        pdfPage: 208,
+        pdfRange: 'p. 208',
         criteria: ['rem_acting_out_dreams'],
         required: ['rem_acting_out_dreams'],
         minCount: 1,
@@ -1694,12 +2026,14 @@
         nameEn: 'Restless Legs Syndrome (RLS)',
         nameTh: 'โรคขาอยู่ไม่สุข',
         cat: 'sleep',
+        pdfPage: 209,
+        pdfRange: 'p. 209',
         criteria: ['restless_legs_urge', 'insomnia_difficulty'],
         required: ['restless_legs_urge'],
         minCount: 1,
         periodText: '≥ 3 times/week for ≥ 3 months',
         checkPeriod: (st) => {
-          const durOk = ['gte_3m', 'gte_6m', 'past_12m'].includes(st.duration);
+          const durOk = ['3m_6m', 'gte_6m', 'past_12m'].includes(st.duration);
           const freqOk = ['gte_3wk', 'daily'].includes(st.frequency);
           if (durOk && freqOk) return { met: true, reason: '≥ 3x/week for ≥ 3 months satisfied.' };
           return { met: false, reason: 'Requires evening/bedtime urge to move legs ≥ 3 times/week for ≥ 3 months.' };
@@ -1713,6 +2047,8 @@
         nameEn: 'Circadian Rhythm Sleep-Wake Disorders',
         nameTh: 'โรคความผิดปกติของนาฬิกาชีวภาพ',
         cat: 'sleep',
+        pdfPage: 210,
+        pdfRange: 'p. 210',
         criteria: ['circadian_misalignment', 'insomnia_difficulty', 'fatigue_low_energy'],
         required: ['circadian_misalignment'],
         minCount: 1,
@@ -1729,11 +2065,13 @@
         nameEn: 'Substance Use Disorder (SUD)',
         nameTh: 'โรคการใช้สารเสพติด',
         cat: 'substance',
+        pdfPage: 218,
+        pdfRange: 'pp. 218, 229',
         criteria: ['sud_larger_longer', 'sud_failed_control', 'sud_time_spent', 'sud_craving', 'sud_role_impairment', 'sud_social_problems', 'sud_activities_given_up', 'sud_hazardous_use', 'sud_continued_harm', 'sud_tolerance', 'sud_withdrawal'],
         minCount: 2,
         calculatorType: 'sud_criteria',
         periodText: '≥ 2 of 11 criteria within 12 months',
-        checkPeriod: (st) => ['past_12m', 'gte_6m', 'gte_3m'].includes(st.duration)
+        checkPeriod: (st) => ['past_12m', 'gte_6m', '3m_6m'].includes(st.duration)
           ? { met: true, reason: 'Occurrence within 12-month diagnostic window satisfied.' }
           : { met: false, reason: 'Requires ≥ 2 of 11 criteria occurring within a 12-month period.' },
         etiology: 'Mesolimbic Dopamine reward surge (increased release / blocked reuptake), genetics, reinforcement learning, personality, and environment.',
@@ -1745,6 +2083,8 @@
         nameEn: 'Substance Intoxication / Withdrawal',
         nameTh: 'ภาวะมึนเมาหรือถอนยาจากสารเสพติด',
         cat: 'substance',
+        pdfPage: 219,
+        pdfRange: 'pp. 219–228',
         criteria: ['acute_intox_withdrawal', 'sud_withdrawal', 'autonomic_arousal'],
         required: ['acute_intox_withdrawal'],
         minCount: 1,
@@ -1759,6 +2099,8 @@
         nameEn: 'Substance-Induced Mental Disorder',
         nameTh: 'ความผิดปกติทางจิตเวชจากการใช้หรือหยุดสารเสพติด',
         cat: 'substance',
+        pdfPage: 220,
+        pdfRange: 'pp. 219–220',
         criteria: ['acute_intox_withdrawal', 'depressed_mood', 'excessive_worry', 'delusions', 'hallucinations', 'insomnia_difficulty'],
         minCount: 2,
         flagBoost: 'flag_substance_med',
@@ -1777,6 +2119,8 @@
         nameEn: 'Gender Dysphoria',
         nameTh: 'ภาวะความทุกข์ใจในเพศสภาพ',
         cat: 'gender_sexual',
+        pdfPage: 180,
+        pdfRange: 'pp. 180–181',
         criteria: ['gender_incongruence', 'gender_desire_change'],
         required: ['gender_incongruence'],
         minCount: 2,
@@ -1793,6 +2137,8 @@
         nameEn: 'Male Hypoactive Sexual Desire Disorder',
         nameTh: 'ภาวะความต้องการทางเพศน้อยผิดปกติในเพศชาย',
         cat: 'gender_sexual',
+        pdfPage: 183,
+        pdfRange: 'p. 183',
         criteria: ['male_low_desire'],
         required: ['male_low_desire'],
         minCount: 1,
@@ -1809,6 +2155,8 @@
         nameEn: 'Female Sexual Interest / Arousal Disorder',
         nameTh: 'ภาวะความสนใจและตื่นตัวทางเพศผิดปกติในเพศหญิง',
         cat: 'gender_sexual',
+        pdfPage: 184,
+        pdfRange: 'p. 184',
         criteria: ['female_low_interest'],
         required: ['female_low_interest'],
         minCount: 1,
@@ -1825,6 +2173,8 @@
         nameEn: 'Premature (Early) Ejaculation',
         nameTh: 'ภาวะหลั่งเร็วผิดปกติ',
         cat: 'gender_sexual',
+        pdfPage: 185,
+        pdfRange: 'p. 185',
         criteria: ['male_low_desire'],
         minCount: 0,
         flagBoost: 'flag_pe_1min',
@@ -1845,6 +2195,8 @@
         nameEn: 'Paraphilic Disorders',
         nameTh: 'กลุ่มโรคภาวะเบี่ยงเบนทางเพศ',
         cat: 'gender_sexual',
+        pdfPage: 186,
+        pdfRange: 'pp. 186–188',
         criteria: ['paraphilic_arousal'],
         required: ['paraphilic_arousal'],
         minCount: 1,
@@ -1860,10 +2212,407 @@
 
     /**
      * ============================================================================
+     * 3B. HIGH-OVERLAP "LOOK-ALIKE" CLINICAL PAIRS (7 PAIRS)
+     * ============================================================================
+     */
+    const LOOKALIKE_PAIRS = [
+      {
+        id: 'la_ocd_ocpd',
+        title: 'OCD vs. OCPD',
+        ids: ['ocd', 'pd_ocpd'],
+        summary: 'OCD features ego-dystonic intrusive obsessions & anxiety-relieving compulsions; OCPD is ego-syntonic perfectionism, rigid orderliness & inability to delegate.',
+        pages: [
+          { label: 'OCD pp. 36–38', page: 36 },
+          { label: 'OCPD p. 129', page: 129 }
+        ]
+      },
+      {
+        id: 'la_bipolar_bpd',
+        title: 'Bipolar Disorder vs. Borderline PD',
+        ids: ['bipolar1', 'bipolar2', 'pd_borderline'],
+        summary: 'Bipolar features sustained manic/hypomanic episodes (≥ 1 wk / ≥ 4 days); Borderline PD involves rapid hours/days affective instability triggered by fear of abandonment.',
+        pages: [
+          { label: 'Bipolar pp. 68–71', page: 68 },
+          { label: 'Borderline p. 118', page: 118 }
+        ]
+      },
+      {
+        id: 'la_bereavement_mdd',
+        title: 'Bereavement vs. Major Depressive Disorder',
+        ids: ['bereavement', 'mdd'],
+        summary: 'Uncomplicated Bereavement (~2 mo) occurs in grief waves with preserved self-worth; MDD (≥ 2 wks) is pervasive and marked by worthlessness and suicidal ideation.',
+        pages: [
+          { label: 'Bereavement p. 64', page: 64 },
+          { label: 'MDD pp. 56–57', page: 56 }
+        ]
+      },
+      {
+        id: 'la_ptsd_adjustment',
+        title: 'PTSD vs. Adjustment Disorder',
+        ids: ['ptsd', 'adjustment'],
+        summary: 'PTSD follows life-threatening trauma (> 1 mo) with flashbacks, avoidance & hypervigilance; Adjustment Disorder is a maladaptive reaction to a non-catastrophic life stressor.',
+        pages: [
+          { label: 'PTSD pp. 42–46', page: 42 },
+          { label: 'Adjustment pp. 39–41', page: 39 }
+        ]
+      },
+      {
+        id: 'la_narc_socio_psycho',
+        title: 'Narcissistic PD vs. Sociopath vs. Psychopath',
+        ids: ['pd_narcissistic', 'pd_antisocial'],
+        summary: 'Narcissistic PD feels shame > guilt ("made to be" survival adaptation); Psychopathy is "born to be" with absent fight-flight ANS arousal and inactive PET empathy circuits.',
+        pages: [
+          { label: 'Comparison p. 124', page: 124 }
+        ]
+      },
+      {
+        id: 'la_schizoid_avoidant',
+        title: 'Schizoid PD vs. Avoidant PD',
+        ids: ['pd_schizoid', 'pd_avoidant'],
+        summary: 'Schizoid PD has no desire for close relationships and is indifferent to praise/criticism; Avoidant PD craves connection but avoids it due to intense rejection sensitivity.',
+        pages: [
+          { label: 'Schizoid p. 114', page: 114 },
+          { label: 'Avoidant p. 125', page: 125 }
+        ]
+      },
+      {
+        id: 'la_somatic_matrix',
+        title: 'Somatic vs. Illness Anxiety vs. Factitious vs. Malingering',
+        ids: ['somatic_symptom', 'illness_anxiety', 'conversion', 'factitious', 'malingering'],
+        summary: 'Separate Involuntary (Somatic Symptom / Illness Anxiety / Conversion) from Voluntary falsification: Factitious seeks internal "sick role", while Malingering seeks external gain.',
+        pages: [
+          { label: 'Matrix p. 100', page: 100 }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3C. INTOXICATION VS. WITHDRAWAL DATA (9 SUBSTANCES + p. 220 MATRIX)
+     * ============================================================================
+     */
+    const MENTAL_INDUCED_DOMAINS = [
+      'Psychosis', 'Bipolar', 'Depression', 'Anxiety', 'OCD', 'Sleep', 'Sex', 'Neurocognitive', 'Delirium'
+    ];
+
+    const SUBSTANCES_TOX = [
+      {
+        id: 'alcohol',
+        nameEn: 'Alcohol',
+        nameTh: 'แอลกอฮอล์',
+        page: 221,
+        pageRange: 'pp. 221–222',
+        intoxEn: 'CNS depression, disinhibition, slurred speech, impaired motor coordination, blackouts, stupor.',
+        intoxTh: 'กดประสาท ขาดการยับยั้งชั่งใจ พูดไม่ชัด การเคลื่อนไหวไม่ประสานกัน',
+        wdEn: 'Irritability, tremors, hypertension, facial flushing, diaphoresis, tachycardia, insomnia, confusion, hallucinations, seizures (Delirium Tremens).',
+        wdTh: 'หงุดหงิด สั่น ความดันสูง หน้าแดง เหงื่อแตก หัวใจเต้นเร็ว นอนไม่หลับ สับสน ประสาทหลอน ชัก',
+        notes: 'Metabolism involves aldehyde dehydrogenase (p. 222). Monitor closely for withdrawal seizures & delirium; medical detoxification required.',
+        induced: ['Psychosis', 'Bipolar', 'Depression', 'Anxiety', 'Sleep', 'Sex', 'Neurocognitive', 'Delirium']
+      },
+      {
+        id: 'caffeine',
+        nameEn: 'Caffeine',
+        nameTh: 'คาเฟอีน',
+        page: 225,
+        pageRange: 'p. 225',
+        intoxEn: 'Dose > 250 mg: irritability, restlessness, excitement, insomnia, flushed face, diuresis, GI disturbance, muscle twitching, rambling thought/speech, tachycardia, inexhaustibility.',
+        intoxTh: 'เกิน 250 มก.: หงุดหงิด กระสับกระส่าย ตื่นเต้น นอนไม่หลับ หน้าแดง ปัสสาวะบ่อย ท้องไส้ปั่นป่วน กล้ามเนื้อกระตุก พูดมาก ใจเต้นเร็ว ไม่เหน็ดเหนื่อย',
+        wdEn: 'Headache, marked fatigue/drowsiness, dysphoric/depressed mood, irritability, difficulty concentrating, flu-like symptoms.',
+        wdTh: 'ปวดหัว อ่อนเพลีย ง่วงนอน อารมณ์เสีย ซึม ไม่มีสมาธิ อาการคล้ายไข้หวัด',
+        notes: 'Key threshold: > 250 mg triggers caffeine intoxication; frequently mimics Generalized Anxiety Disorder or Insomnia.',
+        induced: ['Anxiety', 'Sleep']
+      },
+      {
+        id: 'cannabis',
+        nameEn: 'Cannabis',
+        nameTh: 'กัญชา',
+        page: 224,
+        pageRange: 'p. 224',
+        intoxEn: 'Impaired motor coordination, euphoria, anxiety, impaired judgment, sensation of slowed time, increased appetite, conjunctival injection (red eyes), dry mouth, tachycardia.',
+        intoxTh: 'การเคลื่อนไหวบกพร่อง ครื้นเครง กังวล ตัดสินใจบกพร่อง รู้สึกเวลาช้าลง เจริญอาหาร ตาแดง ปากแห้ง ใจสั่น',
+        wdEn: 'Irritability, aggression, restlessness, sleep difficulty, decreased appetite, weight loss, depressed mood, physical symptoms (headache, abdominal pain, fever).',
+        wdTh: 'หงุดหงิด ก้าวร้าว กระวนกระวาย หลับยาก เบื่ออาหาร น้ำหนักลด ซึม ปวดหัว ปวดท้อง ไข้',
+        notes: 'Can precipitate acute psychotic symptoms, panic/anxiety, and sleep disruption.',
+        induced: ['Psychosis', 'Anxiety', 'Sleep']
+      },
+      {
+        id: 'hallucinogens',
+        nameEn: 'Hallucinogens (LSD / Ketamine / Ecstasy)',
+        nameTh: 'สารหลอนประสาท (LSD / ยาเค / ยาอี)',
+        page: 225,
+        pageRange: 'p. 225',
+        intoxEn: 'Anxiety, depression, fear, paranoia, ideas of reference, illusions, hallucinations, depersonalization (watching self from outside body), palpitations, tachycardia, pupillary dilation, blurred vision, tremors.',
+        intoxTh: 'กังวล เศร้า กลัว ระแวง idea of reference, illusion, hallucination รู้สึกเหมือนไม่ใช่ตัวเองเฝ้ามองจากนอกร่างกาย ใจสั่น ม่านตาขยาย ตาพร่า สั่น',
+        wdEn: 'No classic physiological withdrawal syndrome defined in curriculum, though psychological rebound/exhaustion may occur.',
+        wdTh: 'ไม่มีกลุ่มอาการถอนยาทางกายที่จำเพาะชัดเจน แต่อาจพบภาวะอ่อนล้าหรืออารมณ์ตกหลังหมดฤทธิ์',
+        notes: 'Key differential for Depersonalization/Derealization Disorder and Brief Psychotic Disorder.',
+        induced: ['Psychosis', 'Bipolar', 'Depression', 'Anxiety', 'Delirium']
+      },
+      {
+        id: 'inhalants',
+        nameEn: 'Inhalants',
+        nameTh: 'สารระเหย',
+        page: 223,
+        pageRange: 'p. 223',
+        intoxEn: 'Dizziness, blurred vision, nystagmus, slurred speech, lethargy, psychomotor retardation, tremors, generalized muscle weakness.',
+        intoxTh: 'เวียนหัว ตาพร่า ตากระตุก พูดไม่ชัด ไม่มีแรง เชื่องช้า สั่น กล้ามเนื้ออ่อนแรง',
+        wdEn: 'No specific severe withdrawal syndrome, though craving and irritability can occur with chronic use.',
+        wdTh: 'ไม่เด่นด้านอาการถอนยาทางกาย แต่อาจมีความอยากสารและหงุดหงิดในผู้ใช้เรื้อรัง',
+        notes: 'High risk of neurocognitive toxicity and acute delirium.',
+        induced: ['Psychosis', 'Depression', 'Anxiety', 'Neurocognitive', 'Delirium']
+      },
+      {
+        id: 'opioids',
+        nameEn: 'Opioids',
+        nameTh: 'กลุ่มยาระงับปวด (Opioid)',
+        page: 226,
+        pageRange: 'p. 226',
+        intoxEn: 'Euphoria, impaired attention & memory, hypotension, bradycardia, respiratory depression (CNS depressant).',
+        intoxTh: 'ครื้นเครง สมาธิและความจำลดประสิทธิภาพ ความดันโลหิตต่ำ หัวใจเต้นช้า',
+        wdEn: 'Nausea, vomiting, abdominal cramps, frequent yawning, rhinorrhea, lacrimation, piloerection (goosebumps), sweating, muscle aches, bone pain.',
+        wdTh: 'คลื่นไส้ อาเจียน ปวดท้อง หาวบ่อย น้ำมูกน้ำตาไหล ขนลุก เหงื่อออก ปวดเมื่อยกล้ามเนื้อ ปวดกระดูก',
+        notes: 'Curriculum pharmacotherapy for Opioid withdrawal/maintenance: Methadone (p. 226), followed by Rehabilitation (p. 229).',
+        induced: ['Depression', 'Anxiety', 'Sleep', 'Sex', 'Delirium']
+      },
+      {
+        id: 'sedatives',
+        nameEn: 'Sedatives / Hypnotics / Anxiolytics',
+        nameTh: 'ยาระงับประสาท ยานอนหลับ ยาคลายกังวล',
+        page: 227,
+        pageRange: 'p. 227',
+        intoxEn: 'Disinhibition, impaired problem-solving, mood lability, incoordination, diplopia (double vision), impaired pharyngeal/tongue base sensation, coma.',
+        intoxTh: 'ขาดการยับยั้งชั่งใจ การแก้ปัญหาเสีย อารมณ์เปลี่ยนแปลงง่าย กล้ามเนื้อไม่ประสานกัน เห็นภาพซ้อน ประสาทรับความรู้สึกโคนลิ้นและคอหอยบกพร่อง โคม่า',
+        wdEn: 'Insomnia, rebound anxiety, autonomic hyperactivity, and tremors (can progress to seizures/delirium).',
+        wdTh: 'นอนไม่หลับ วิตกกังวล อาการสั่น',
+        notes: 'Cross-tolerant with Alcohol; abrupt cessation after chronic high-dose use requires supervised medical taper/detox.',
+        induced: ['Psychosis', 'Bipolar', 'Depression', 'Anxiety', 'Sleep', 'Sex', 'Neurocognitive', 'Delirium']
+      },
+      {
+        id: 'stimulants',
+        nameEn: 'Stimulants (Amphetamines / Cocaine)',
+        nameTh: 'กลุ่มสารกระตุ้นประสาท (แอมเฟตามีน / โคเคน)',
+        page: 228,
+        pageRange: 'p. 228',
+        intoxEn: 'Euphoria, paranoia, stereotypic/repetitive behaviors, impaired judgment, tachycardia, hypertension, pupillary dilation, agitation, confusion, delirium, seizures.',
+        intoxTh: 'สนุกสนาน ระแวง ทำอะไรซ้ำๆ จัดการปัญหาไม่ดี ใจเต้นเร็ว ความดันสูง ม่านตาขยาย วุ่นวาย สับสน เพ้อ ชัก',
+        wdEn: 'Fatigue, psychomotor retardation, restlessness, sleep disturbances, increased appetite ("crash").',
+        wdTh: 'อ่อนเพลีย เชื่องช้า กระสับส่าย ปัญหาการนอน อยากอาหารเพิ่ม',
+        notes: 'Unique on p. 220 matrix for inducing OCD-like repetitive behaviors alongside Psychosis and Mania.',
+        induced: ['Psychosis', 'Bipolar', 'Depression', 'Anxiety', 'OCD', 'Sleep', 'Sex', 'Delirium']
+      },
+      {
+        id: 'tobacco',
+        nameEn: 'Tobacco / Nicotine',
+        nameTh: 'ยาสูบ / นิโคติน',
+        page: 223,
+        pageRange: 'p. 223',
+        intoxEn: 'Nicotine stimulates neurotransmitter release, reduces oxygen transport, and contributes to decreased bone mass.',
+        intoxTh: 'นิโคตินกระตุ้นการหลั่งสารสื่อประสาท ลดการขนส่งออกซิเจน การเสื่อมของมวลกระดูก',
+        wdEn: 'Irritability, restlessness, anxiety, impaired concentration, depressed mood, insomnia.',
+        wdTh: 'หงุดหงิด กระวนกระวาย กังวล ไม่มีสมาธิ ซึม นอนไม่หลับ',
+        notes: 'Primary induced mental disorder listed on p. 220 matrix: Sleep disturbance.',
+        induced: ['Sleep']
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3D. INTERACTIVE DIFFERENTIAL FLOWCHART TREES (PSYCHOSIS & SOMATIC)
+     * ============================================================================
+     */
+    const WIZARD_TREES = {
+      psychosis: {
+        sourcePage: 151,
+        sourceTitle: 'Psychotic Spectrum Differential Flowchart (p. 151)',
+        startNode: 'p_step1',
+        nodes: {
+          p_step1: {
+            stepLabel: 'Step 1 of 3 — Medical & Substance Rule-Out',
+            question: 'Are the psychotic symptoms directly caused by a medical condition, medication, or substance use/withdrawal?',
+            questionTh: 'อาการโรคจิตมีสาเหตุมาจากโรคทางกาย ยา หรือสารเสพติดหรือไม่?',
+            options: [
+              { label: 'Yes — Medical / Substance / Medication cause identified', next: 'p_res_sub' },
+              { label: 'No — Primary psychiatric presentation', next: 'p_step2' }
+            ]
+          },
+          p_step2: {
+            stepLabel: 'Step 2 of 3 — Duration & Symptom Profile',
+            question: 'What is the total duration and core presentation of the psychotic symptoms?',
+            questionTh: 'ระยะเวลาและลักษณะอาการเด่นของภาวะโรคจิตเป็นอย่างไร?',
+            options: [
+              { label: '≥ 1 day and < 1 month (rapid onset, full recovery)', next: 'p_res_brief' },
+              { label: '≥ 1 month and < 6 months (Schizophrenia-like symptoms)', next: 'p_res_schizform' },
+              { label: '≥ 1 month with prominent Delusions ONLY & intact daily functioning', next: 'p_res_delusional' },
+              { label: '≥ 6 months (or prominent Mood + Psychosis overlap)', next: 'p_step3' }
+            ]
+          },
+          p_step3: {
+            stepLabel: 'Step 3 of 3 — Mood Episode Overlap',
+            question: 'Are major mood episodes (Mania or Major Depressive Episode) prominently present?',
+            questionTh: 'มีอาการโรคทางอารมณ์ (Bipolar / MDD) ร่วมด้วยหรือไม่?',
+            options: [
+              { label: 'No — Prominent Schizophrenia symptoms only (≥ 6 months)', next: 'p_res_schiz' },
+              { label: 'Yes — Both Mood & Psychosis, WITH ≥ 2 weeks of psychosis ALONE (no mood symptoms)', next: 'p_res_schizaff' },
+              { label: 'Yes — Mood symptoms dominate & psychosis occurs ONLY during mood episodes (mood-congruent)', next: 'p_res_moodpsych' }
+            ]
+          },
+          p_res_sub: {
+            outcome: true,
+            disorderId: 'substance_psychosis',
+            title: 'Substance / Medication-Induced or Medical Psychotic Disorder',
+            titleTh: 'ภาวะโรคจิตจากสารเสพติด ยา หรือโรคทางกาย',
+            summary: 'Psychotic symptoms emerged within 1 month of substance intoxication/withdrawal or secondary to a medical condition.',
+            page: 151
+          },
+          p_res_brief: {
+            outcome: true,
+            disorderId: 'brief_psychotic',
+            title: 'Brief Psychotic Disorder',
+            titleTh: 'โรคจิตเฉียบพลัน',
+            summary: 'Sudden-onset psychotic symptoms lasting ≥ 1 day and < 1 month, typically stressor-triggered with return to baseline.',
+            page: 152
+          },
+          p_res_schizform: {
+            outcome: true,
+            disorderId: 'schizophreniform',
+            title: 'Schizophreniform Disorder',
+            titleTh: 'โรคจิตเภทระยะสั้น (Schizophreniform)',
+            summary: 'Symptoms identical to Schizophrenia lasting ≥ 1 month but < 6 months.',
+            page: 153
+          },
+          p_res_delusional: {
+            outcome: true,
+            disorderId: 'delusional',
+            title: 'Delusional Disorder',
+            titleTh: 'โรคจิตหลงผิด',
+            summary: 'Prominent delusions for ≥ 1 month without disorganized speech/behavior or negative symptoms; daily functioning otherwise preserved.',
+            page: 154
+          },
+          p_res_schiz: {
+            outcome: true,
+            disorderId: 'schizophrenia',
+            title: 'Schizophrenia',
+            titleTh: 'โรคจิตเภท',
+            summary: 'Chronic psychotic disorder (≥ 6 months) with positive, negative, and cognitive symptoms across active and residual phases.',
+            page: 140
+          },
+          p_res_schizaff: {
+            outcome: true,
+            disorderId: 'schizoaffective',
+            title: 'Schizoaffective Disorder',
+            titleTh: 'โรคจิตเภทอารมณ์แปรปรวน',
+            summary: 'Meets criteria for Schizophrenia + Mood episodes, distinguished by ≥ 2 weeks of psychosis WITHOUT mood symptoms.',
+            page: 155
+          },
+          p_res_moodpsych: {
+            outcome: true,
+            disorderId: 'mdd',
+            title: 'Bipolar Disorder or MDD with Psychotic Features',
+            titleTh: 'โรคซึมเศร้าหรือไบโพลาร์ที่มีอาการโรคจิตร่วมด้วย',
+            summary: 'Mood disorder predominates; delusions/hallucinations are mood-congruent (e.g., guilt/sin in MDD, grandiosity in Mania) and occur only during mood episodes.',
+            page: 56
+          }
+        }
+      },
+      somatic: {
+        sourcePage: 100,
+        sourceTitle: 'Somatic vs. Factitious vs. Malingering Matrix (p. 100)',
+        startNode: 's_step1',
+        nodes: {
+          s_step1: {
+            stepLabel: 'Step 1 of 2 — Intentionality',
+            question: 'Are the physical or neurological symptoms Involuntary (unintentional) or Voluntary (deliberately produced/feigned)?',
+            questionTh: 'อาการเจ็บป่วยที่แสดงออกเกิดขึ้นโดยไม่ตั้งใจ (Involuntary) หรือแกล้งทำโดยตั้งใจ (Voluntary)?',
+            options: [
+              { label: 'Involuntary — Unintentional symptoms / genuine distress', next: 's_step2_inv' },
+              { label: 'Voluntary — Deliberately feigned, falsified, or self-induced', next: 's_step2_vol' }
+            ]
+          },
+          s_step2_inv: {
+            stepLabel: 'Step 2 of 2 — Primary Involuntary Presentation',
+            question: 'Which clinical feature best describes the involuntary presentation?',
+            questionTh: 'ลักษณะอาการเด่นที่เกิดขึ้นโดยไม่ตั้งใจตรงกับข้อใดมากที่สุด?',
+            options: [
+              { label: '≥ 1 distressing physical symptoms (pain, GI, headaches) + excessive health worry', next: 's_res_ssd' },
+              { label: 'Unexplained motor/sensory neurological deficit or seizures (often with la belle indifférence)', next: 's_res_conv' },
+              { label: 'Preoccupation with having a serious disease despite minimal/no physical symptoms', next: 's_res_iad' },
+              { label: 'Preoccupation with an unobservable perceived physical flaw + mirror checking', next: 's_res_bdd' }
+            ]
+          },
+          s_step2_vol: {
+            stepLabel: 'Step 2 of 2 — Primary Motivation (Gain)',
+            question: 'What is the primary motivation behind the deliberate symptom production?',
+            questionTh: 'แรงจูงใจหลักของการแกล้งทำอาการป่วยคืออะไร?',
+            options: [
+              { label: 'Internal "Sick Role" — Wants medical care, sympathy & attention (NO external reward)', next: 's_res_fact' },
+              { label: 'External Gain — Insurance money, legal defense, or avoiding work/military duty', next: 's_res_mal' }
+            ]
+          },
+          s_res_ssd: {
+            outcome: true,
+            disorderId: 'somatic_symptom',
+            title: 'Somatic Symptom Disorder',
+            titleTh: 'โรคอาการทางกาย (Somatic Symptom Disorder)',
+            summary: 'Involuntary distressing physical symptoms disrupting daily life with excessive worry and frequent normal medical exams.',
+            page: 83
+          },
+          s_res_conv: {
+            outcome: true,
+            disorderId: 'conversion',
+            title: 'Conversion Disorder (Functional Neurological Symptom)',
+            titleTh: 'โรคคอนเวอร์ชัน',
+            summary: 'Involuntary voluntary-motor or sensory neurological deficits incompatible with organic neurological disease.',
+            page: 88
+          },
+          s_res_iad: {
+            outcome: true,
+            disorderId: 'illness_anxiety',
+            title: 'Illness Anxiety Disorder (Hypochondriasis)',
+            titleTh: 'โรควิตกกังวลเกี่ยวกับความเจ็บป่วย',
+            summary: 'Involuntary preoccupation with having a serious illness despite minimal or absent physical symptoms.',
+            page: 86
+          },
+          s_res_bdd: {
+            outcome: true,
+            disorderId: 'bdd',
+            title: 'Body Dysmorphic Disorder (BDD)',
+            titleTh: 'โรคไม่พึงพอใจในรูปร่างหน้าตาของตนเอง',
+            summary: 'Preoccupation with a perceived physical defect (face, nose, chin) unobservable to others, driving repetitive checking.',
+            page: 98
+          },
+          s_res_fact: {
+            outcome: true,
+            disorderId: 'factitious',
+            title: 'Factitious Disorder (Imposed on Self / Another)',
+            titleTh: 'โรคแกล้งป่วยเพื่อบทบาทผู้ป่วย',
+            summary: 'Voluntary falsification/induction of illness solely to assume the "sick role" without external incentives; agrees to procedures.',
+            page: 92
+          },
+          s_res_mal: {
+            outcome: true,
+            disorderId: 'malingering',
+            title: 'Malingering (Non-Disorder Differential)',
+            titleTh: 'การแสร้งป่วยเพื่อผลประโยชน์',
+            summary: 'Voluntary feigning for clear external secondary gain (legal/financial); often uncooperative with exams and linked to Antisocial PD.',
+            page: 99
+          }
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
      * 4. SIX REALISTIC CLINICAL VIGNETTES (SAMPLE CASES)
      * ============================================================================
      */
     const SAMPLE_CASES = {
+      case_mdd_suicide: {
+        name: 'MDD with Suicidality vs Bereavement',
+        duration: '2w_1m',
+        frequency: 'daily',
+        flags: ['flag_bereavement'],
+        symptoms: ['depressed_mood', 'anhedonia', 'sleep_disturbance', 'fatigue_low_energy', 'worthlessness_guilt', 'suicidal_ideation']
+      },
       case_panic: {
         name: 'Panic Disorder + Agoraphobia',
         duration: 'gte_6m',
@@ -1871,15 +2620,15 @@
         flags: [],
         symptoms: ['panic_attacks', 'autonomic_arousal', 'fear_dying_control', 'agoraphobia_avoidance']
       },
-      case_mdd_suicide: {
-        name: 'MDD with Suicidal Ideation vs Bereavement',
-        duration: 'gte_2w',
+      case_bipolar1: {
+        name: 'Bipolar I Manic Episode',
+        duration: '1w_2w',
         frequency: 'daily',
-        flags: ['flag_bereavement'],
-        symptoms: ['depressed_mood', 'anhedonia', 'sleep_disturbance', 'fatigue_low_energy', 'worthlessness_guilt', 'suicidal_ideation']
+        flags: [],
+        symptoms: ['elevated_irritable_mood', 'grandiosity', 'decreased_need_sleep', 'pressured_speech', 'racing_thoughts', 'risky_behavior']
       },
       case_schizoaffective: {
-        name: 'Schizoaffective vs Schizophrenia',
+        name: 'Schizophrenia vs Schizoaffective',
         duration: 'gte_6m',
         frequency: 'daily',
         flags: ['flag_psychosis_2w_no_mood'],
@@ -1887,17 +2636,10 @@
       },
       case_bulimia: {
         name: 'Bulimia Nervosa',
-        duration: 'gte_3m',
+        duration: '3m_6m',
         frequency: 'gte_3wk',
         flags: [],
         symptoms: ['binge_eating', 'compensatory_purging', 'fear_weight_gain']
-      },
-      case_narcolepsy: {
-        name: 'Narcolepsy with Cataplexy',
-        duration: 'gte_3m',
-        frequency: 'gte_3wk',
-        flags: [],
-        symptoms: ['daytime_sleep_attacks', 'cataplexy_hypocretin', 'fatigue_low_energy']
       },
       case_alcohol_wd: {
         name: 'Alcohol Use Disorder + Withdrawal',
@@ -1921,11 +2663,22 @@
       symptoms: new Set(),
       activeCategory: 'all',
       searchQuery: '',
-      resultFilter: 'all', // 'all' | 'met' | 'check_period' | 'partial'
-      compareIds: [],      // max 2 disorder IDs
+      resultFilter: 'all',
+      compareIds: [],
       openDisorderId: null,
       showThai: true,
       darkMode: true,
+      // PDF Reference Viewer state
+      pdfPath: 'source/assets.pdf',
+      currentPdfPage: 1,
+      currentPdfTitle: 'Curriculum PDF Reference',
+      // Flowcharts Wizard state
+      activeWizard: 'psychosis',
+      wizardHistory: ['p_step1'],
+      // Tox Switcher state
+      activeSubstance: 'alcohol',
+      // Look-Alike Alerts collapsed state
+      lookalikeOpen: true,
       // Interactive severity calculator state
       calcAnorexiaBmi: 16.5,
       calcBulimiaFreq: 5
@@ -2202,6 +2955,9 @@
       document.getElementById('total-matches-badge').textContent = `${allMatches.length} Match${allMatches.length === 1 ? '' : 'es'}`;
       document.getElementById('mobile-match-count').textContent = allMatches.length;
 
+      // Render Dynamic High-Overlap "Look-Alike" Alerts
+      renderLookalikeAlerts(allMatches);
+
       // Update Compare button
       const cmpBtn = document.getElementById('btn-open-compare');
       const cmpLbl = document.getElementById('compare-btn-label');
@@ -2292,15 +3048,21 @@
 
         return `
           <div data-card-disorder="${d.id}"
-            class="disorder-card bg-slate-50/70 dark:bg-obsidian/70 rounded-xl border ${cardBorder} p-3 transition cursor-pointer">
-
+            class="disorder-card rounded-xl border bg-slate-50/70 dark:bg-elevated/60 p-3 transition cursor-pointer ${cardBorder}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5 mb-0.5">
+                <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
                   <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     ${catObj ? catObj.en : d.cat}
                   </span>
                   ${d.calculatorType ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Calc</span>` : ''}
+                  ${d.pdfPage ? `
+                    <button type="button" data-pdf-page="${d.pdfPage}" data-pdf-title="${d.nameEn}"
+                      class="pdf-open-btn inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.2 rounded bg-sky-500/12 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/25 transition cursor-pointer"
+                      title="Open in ${state.pdfPath} (page ${d.pdfPage})">
+                      📄 ${d.pdfRange || ('p. ' + d.pdfPage)}
+                    </button>
+                  ` : ''}
                 </div>
                 <h3 class="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white leading-snug">${d.nameEn}</h3>
                 <p class="text-[11px] text-sky-600 dark:text-sky-400 font-medium th-sub">${d.nameTh}</p>
@@ -2369,6 +3131,75 @@
           </div>
         `;
       }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 7B. HIGH-OVERLAP "LOOK-ALIKE" ALERTS ENGINE
+     * ============================================================================
+     */
+    function getActiveLookalikes(allMatches) {
+      const topIds = new Set(allMatches.slice(0, 10).map(m => m.disorder.id));
+      const allIds = new Set(allMatches.map(m => m.disorder.id));
+
+      return LOOKALIKE_PAIRS.filter(pair => {
+        const hitCount = pair.ids.filter(id => allIds.has(id)).length;
+        if (hitCount >= 2) return true;
+        // Also trigger key high-stakes pairs when 1 disorder is in top matches with relevant overlap
+        if (pair.id === 'la_bereavement_mdd' && (allIds.has('bereavement') || (state.flags.has('flag_bereavement') && topIds.has('mdd')))) return true;
+        if (pair.id === 'la_somatic_matrix' && (state.flags.has('flag_factitious') || state.flags.has('flag_malingering')) && hitCount >= 1) return true;
+        if (pair.id === 'la_narc_socio_psycho' && (topIds.has('pd_narcissistic') || topIds.has('pd_antisocial'))) return true;
+        return false;
+      });
+    }
+
+    function renderLookalikeAlerts(allMatches) {
+      const container = document.getElementById('lookalike-alerts-container');
+      const activePairs = getActiveLookalikes(allMatches);
+
+      if (activePairs.length === 0) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 overflow-hidden">
+          <button id="btn-toggle-lookalikes" type="button"
+            class="w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-amber-500/15 transition cursor-pointer">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-amber-500 text-xs">⚡</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200 truncate">
+                High-Overlap "Look-Alike" Alerts (${activePairs.length})
+              </span>
+            </div>
+            <svg class="w-3.5 h-3.5 text-amber-600 dark:text-amber-300 transition-transform ${state.lookalikeOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          ${state.lookalikeOpen ? `
+            <div class="px-3 pb-2.5 pt-1 space-y-2 border-t border-amber-500/25">
+              ${activePairs.map(pair => `
+                <div class="rounded-lg bg-white/80 dark:bg-obsidian/80 border border-amber-500/25 p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-bold text-slate-900 dark:text-amber-100">${pair.title}</span>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      ${pair.pages.map(pg => `
+                        <button type="button" data-pdf-page="${pg.page}" data-pdf-title="${pair.title}"
+                          class="pdf-open-btn text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 transition cursor-pointer">
+                          📄 ${pg.label}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">${pair.summary}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function renderAll() {
@@ -2514,6 +3345,21 @@
       const matchedCount = d.criteria.filter(id => state.symptoms.has(id)).length;
 
       let html = `
+        <!-- Direct PDF Source Bar -->
+        ${d.pdfPage ? `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 px-3.5 py-2.5">
+            <div class="text-xs text-sky-900 dark:text-sky-100">
+              <span class="font-bold">Curriculum Source:</span>
+              <span class="font-mono text-[11px] opacity-90">${state.pdfPath}#page=${d.pdfPage}</span>
+              <span class="ml-1 text-[11px] text-sky-600 dark:text-sky-300">(${d.pdfRange || 'p. ' + d.pdfPage})</span>
+            </div>
+            <button type="button" data-pdf-page="${d.pdfPage}" data-pdf-title="${d.nameEn}"
+              class="pdf-open-btn shrink-0 inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+              📄 Open in assets.pdf (p. ${d.pdfPage})
+            </button>
+          </div>
+        ` : ''}
+
         <!-- Period & Rule-Out Verification -->
         <div class="rounded-xl border p-3.5 ${
           periodRes.excluded
@@ -2637,9 +3483,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${[ { d: d1, p: p1, only: only1 }, { d: d2, p: p2, only: only2 } ].map(({ d, p, only }) => `
             <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-obsidian/70 p-4 space-y-3">
-              <div>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white">${d.nameEn}</h4>
-                <p class="text-xs text-sky-600 dark:text-sky-400 th-sub">${d.nameTh}</p>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white">${d.nameEn}</h4>
+                  <p class="text-xs text-sky-600 dark:text-sky-400 th-sub">${d.nameTh}</p>
+                </div>
+                ${d.pdfPage ? `
+                  <button type="button" data-pdf-page="${d.pdfPage}" data-pdf-title="${d.nameEn}"
+                    class="pdf-open-btn shrink-0 text-[10px] font-semibold px-2 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/30 transition cursor-pointer">
+                    📄 ${d.pdfRange || 'p. ' + d.pdfPage}
+                  </button>
+                ` : ''}
               </div>
               <div class="rounded-lg border px-3 py-2 text-xs ${p.excluded ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : (p.met ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-amber-500/10 border-amber-500/30 text-amber-300')}">
                 <div class="font-bold">Period: ${d.periodText}</div>
@@ -2682,81 +3536,371 @@
 
     /**
      * ============================================================================
-     * 10. EXPORT CASE SUMMARY (TXT, MD, CLIPBOARD, PRINT)
+     * 10. STRUCTURED CASE FORMULATION EXPORT (TXT, MD, CLIPBOARD, PRINT)
      * ============================================================================
      */
+    function buildRecommendedAssessments(matches) {
+      const recs = [];
+      const topCats = new Set(matches.slice(0, 6).map(m => m.disorder.cat));
+      const topIds = new Set(matches.slice(0, 6).map(m => m.disorder.id));
+
+      if (hasSuicideRisk(state)) {
+        recs.push('IMMEDIATE SUICIDE SAFETY PLAN: Urgent psychiatric evaluation, crisis intervention, and minimum 3-month close post-attempt monitoring (assets.pdf p. 78).');
+      }
+      if (topCats.has('sleep')) {
+        recs.push('Sleep Lab & Diagnostic Workup: Sleep Log / Diary, Actigraphy, All-Night Polysomnography, and MSLT / MWT for hypersomnolence or narcolepsy (assets.pdf p. 212).');
+      }
+      if (topCats.has('eating')) {
+        recs.push('Nutritional & Medical Assessment: Evaluate BMI severity tier, electrolyte/metabolic panel, malnutrition status, and medical stabilization (assets.pdf pp. 169, 176).');
+      }
+      if (topCats.has('substance') || state.flags.has('flag_substance_med')) {
+        recs.push('Toxicology & Detoxification Protocol: Screen for intoxication/withdrawal severity (seizures/delirium), initiate medical Detoxification (e.g., Methadone for Opioids) followed by Rehabilitation (assets.pdf pp. 226, 229).');
+      }
+      if (topCats.has('psychosis') || topCats.has('somatic') || topIds.has('delirium') || topIds.has('dementia_organic')) {
+        recs.push('Medical & Neurological Rule-Out: Comprehensive physical/neurological exam and laboratory screening to exclude organic CNS or medical etiology (assets.pdf pp. 88, 151).');
+      }
+      if (topCats.has('gender_sexual')) {
+        recs.push('Biopsychosocial & Endocrine Assessment: Evaluate psychosocial distress/suicide risk, medical/hormonal baseline (e.g., testosterone for male hypoactive desire), and supportive counseling (assets.pdf pp. 180, 183).');
+      }
+      if (recs.length === 0) {
+        recs.push('Comprehensive Psychiatric Interview & Mental Status Examination (MSE) to verify symptom timeline, functional impairment, and psychosocial stressors (assets.pdf p. 4).');
+      }
+      return recs;
+    }
+
     function generateCaseSummary(format = 'txt') {
       const matches = evaluateDisorders();
+      const lookalikes = getActiveLookalikes(matches);
+      const assessments = buildRecommendedAssessments(matches);
       const now = new Date().toLocaleString();
       const isMd = format === 'md';
 
+      // Group selected symptoms by domain
+      const groupedSyms = {};
+      for (const sid of state.symptoms) {
+        const s = SYMPTOM_MAP[sid];
+        if (!s) continue;
+        const catName = CATEGORIES.find(c => c.id === s.cat)?.en || s.cat;
+        if (!groupedSyms[catName]) groupedSyms[catName] = [];
+        groupedSyms[catName].push(s);
+      }
+
       const lines = [];
       if (isMd) {
-        lines.push('# Psychiatric Differential & Criteria Screening Summary');
-        lines.push(`*Generated: ${now}*`, '');
+        lines.push('# PinPointerX — Structured Clinical Case Formulation');
+        lines.push(`*Generated: ${now} | Source Reference: \`${state.pdfPath}\`*`, '');
         if (hasSuicideRisk(state)) {
-          lines.push('> **URGENT SUICIDE SAFETY ALERT:** Suicidal ideation, plan, or attempt selected. Immediate psychiatric evaluation and 3-month close post-attempt monitoring required.', '');
+          lines.push('> **URGENT SUICIDE SAFETY ALERT:** Suicidal ideation, plan, or attempt selected. Immediate psychiatric evaluation and 3-month close post-attempt monitoring required (`p. 78`).', '');
         }
-        lines.push('## 1. Timeline & Clinical Context');
+        lines.push(`## 1. Presenting Symptoms (${state.symptoms.size})`);
+        if (state.symptoms.size === 0) lines.push('- *(None selected)*');
+        else {
+          for (const [domain, items] of Object.entries(groupedSyms)) {
+            lines.push(`### ${domain}`);
+            for (const s of items) lines.push(`- ${s.en}${state.showThai ? ` (${s.th})` : ''}`);
+          }
+        }
+        lines.push('', '## 2. Timeline, Frequency & Clinical Context / Rule-Outs');
         lines.push(`- **Primary Duration:** ${DURATION_LABELS[state.duration]}`);
         lines.push(`- **Episode Frequency:** ${FREQUENCY_LABELS[state.frequency]}`);
         lines.push(`- **Active Rule-Out Flags:** ${state.flags.size > 0 ? [...state.flags].map(fid => CLINICAL_FLAGS.find(x => x.id === fid)?.label).join('; ') : 'None'}`, '');
-        lines.push(`## 2. Selected Symptoms (${state.symptoms.size})`);
-        if (state.symptoms.size === 0) lines.push('- *(None selected)*');
-        else {
-          for (const sid of state.symptoms) {
-            const s = SYMPTOM_MAP[sid];
-            if (s) lines.push(`- ${s.en}${state.showThai ? ` (${s.th})` : ''}`);
-          }
-        }
-        lines.push('', `## 3. Differential Pinpointing (${matches.length})`);
+
+        lines.push(`## 3. Top Pinpointed Differentials (${matches.length})`);
         if (matches.length === 0) lines.push('- *(No matching disorders)*');
         else {
-          for (const m of matches.slice(0, 15)) {
+          for (const m of matches.slice(0, 12)) {
             const tag = m.periodResult.excluded ? 'RULE-OUT ALERT'
               : (m.status === 'met' ? 'CRITERIA & PERIOD MET' : (m.status === 'check_period' ? 'CHECK PERIOD' : 'PARTIAL'));
-            lines.push(`- **[${tag}] ${m.disorder.nameEn}**${state.showThai ? ` (${m.disorder.nameTh})` : ''}`);
+            lines.push(`- **[${tag}] ${m.disorder.nameEn}**${state.showThai ? ` (${m.disorder.nameTh})` : ''} — \`${state.pdfPath}#page=${m.disorder.pdfPage || 1}\` (${m.disorder.pdfRange || ''})`);
             lines.push(`  - Matched: ${m.matchedCriteria.length}/${m.disorder.minCount} min | Period: ${m.disorder.periodText}`);
           }
         }
-        lines.push('', '---', '*Disclaimer: Educational & clinical reference summary only. Not a substitute for formal psychiatric diagnosis.*');
-      } else {
-        lines.push('============================================================');
-        lines.push('PSYCHIATRIC DIFFERENTIAL & CRITERIA SCREENING SUMMARY');
-        lines.push(`Generated: ${now}`);
-        lines.push('============================================================', '');
-        if (hasSuicideRisk(state)) {
-          lines.push('!!! URGENT SUICIDE SAFETY ALERT !!!');
-          lines.push('Suicidal ideation/plan/attempt selected. Refer for immediate psychiatric evaluation & 3-month post-attempt monitoring.', '');
-        }
-        lines.push('[1. TIMELINE & CLINICAL CONTEXT]');
-        lines.push(`• Primary Duration : ${DURATION_LABELS[state.duration]}`);
-        lines.push(`• Episode Frequency: ${FREQUENCY_LABELS[state.frequency]}`);
-        lines.push(`• Rule-Out Flags   : ${state.flags.size > 0 ? [...state.flags].map(fid => CLINICAL_FLAGS.find(x => x.id === fid)?.label).join('; ') : 'None'}`, '');
-        lines.push(`[2. SELECTED SYMPTOMS (${state.symptoms.size})]`);
-        if (state.symptoms.size === 0) lines.push('  (None selected)');
+
+        lines.push('', `## 4. Active High-Overlap / Look-Alike Considerations (${lookalikes.length})`);
+        if (lookalikes.length === 0) lines.push('- *(None triggered)*');
         else {
-          for (const sid of state.symptoms) {
-            const s = SYMPTOM_MAP[sid];
-            if (s) lines.push(`  - ${s.en}${state.showThai ? ` (${s.th})` : ''}`);
+          for (const la of lookalikes) {
+            lines.push(`- **${la.title}:** ${la.summary} (${la.pages.map(p => p.label).join(', ')})`);
           }
         }
-        lines.push('', `[3. DIFFERENTIAL PINPOINTING (${matches.length})]`);
+
+        lines.push('', '## 5. Recommended Clinical Assessments & Next Steps');
+        for (const r of assessments) lines.push(`- ${r}`);
+
+        lines.push('', '---', '*Disclaimer: Clinical reference & educational formulation summary only. Not a substitute for formal psychiatric diagnosis.*');
+      } else {
+        lines.push('====================================================================');
+        lines.push('PINPOINTERX — STRUCTURED CLINICAL CASE FORMULATION');
+        lines.push(`Generated: ${now} | Source: ${state.pdfPath}`);
+        lines.push('====================================================================', '');
+        if (hasSuicideRisk(state)) {
+          lines.push('!!! URGENT SUICIDE SAFETY ALERT (assets.pdf p. 78) !!!');
+          lines.push('Suicidal ideation/plan/attempt selected. Refer for immediate psychiatric evaluation & 3-month close post-attempt monitoring.', '');
+        }
+        lines.push(`[1. PRESENTING SYMPTOMS BY DOMAIN (${state.symptoms.size})]`);
+        if (state.symptoms.size === 0) lines.push('  (None selected)');
+        else {
+          for (const [domain, items] of Object.entries(groupedSyms)) {
+            lines.push(`  * ${domain}:`);
+            for (const s of items) lines.push(`    - ${s.en}${state.showThai ? ` (${s.th})` : ''}`);
+          }
+        }
+        lines.push('', '[2. TIMELINE, FREQUENCY & CLINICAL CONTEXT / RULE-OUTS]');
+        lines.push(`  • Primary Duration : ${DURATION_LABELS[state.duration]}`);
+        lines.push(`  • Episode Frequency: ${FREQUENCY_LABELS[state.frequency]}`);
+        lines.push(`  • Rule-Out Flags   : ${state.flags.size > 0 ? [...state.flags].map(fid => CLINICAL_FLAGS.find(x => x.id === fid)?.label).join('; ') : 'None'}`, '');
+
+        lines.push(`[3. TOP PINPOINTED DIFFERENTIALS (${matches.length})]`);
         if (matches.length === 0) lines.push('  (No matching disorders)');
         else {
-          for (const m of matches.slice(0, 15)) {
+          for (const m of matches.slice(0, 12)) {
             const tag = m.periodResult.excluded ? '[RULE-OUT ALERT]'
               : (m.status === 'met' ? '[CRITERIA & PERIOD MET]' : (m.status === 'check_period' ? '[CHECK PERIOD]' : '[PARTIAL]'));
-            lines.push(`  * ${tag} ${m.disorder.nameEn}${state.showThai ? ` (${m.disorder.nameTh})` : ''}`);
+            lines.push(`  * ${tag} ${m.disorder.nameEn}${state.showThai ? ` (${m.disorder.nameTh})` : ''} [${m.disorder.pdfRange || 'p. ' + m.disorder.pdfPage}]`);
             lines.push(`    Matched: ${m.matchedCriteria.length}/${m.disorder.minCount} min | Period: ${m.disorder.periodText}`);
           }
         }
-        lines.push('', '------------------------------------------------------------');
-        lines.push('DISCLAIMER: Clinical reference & study summary only.');
+
+        lines.push('', `[4. ACTIVE HIGH-OVERLAP / LOOK-ALIKE CONSIDERATIONS (${lookalikes.length})]`);
+        if (lookalikes.length === 0) lines.push('  (None triggered)');
+        else {
+          for (const la of lookalikes) {
+            lines.push(`  • ${la.title} (${la.pages.map(p => p.label).join(', ')}):`);
+            lines.push(`    ${la.summary}`);
+          }
+        }
+
+        lines.push('', '[5. RECOMMENDED CLINICAL ASSESSMENTS & NEXT STEPS]');
+        for (const r of assessments) lines.push(`  • ${r}`);
+
+        lines.push('', '--------------------------------------------------------------------');
+        lines.push('DISCLAIMER: Clinical reference & educational formulation only.');
         lines.push('Not a substitute for formal psychiatric diagnosis.');
-        lines.push('------------------------------------------------------------');
+        lines.push('--------------------------------------------------------------------');
       }
       return lines.join('\n');
+    }
+
+    /**
+     * ============================================================================
+     * 10B. INTERACTIVE FLOWCHARTS, TOX SWITCHER & PDF VIEWER CONTROLLERS
+     * ============================================================================
+     */
+    function renderFlowchartWizard() {
+      const tree = WIZARD_TREES[state.activeWizard];
+      const currentNodeId = state.wizardHistory[state.wizardHistory.length - 1];
+      const node = tree.nodes[currentNodeId];
+
+      // Update tabs
+      document.querySelectorAll('.wiz-tab').forEach(tab => {
+        const active = tab.dataset.wiz === state.activeWizard;
+        tab.className = active
+          ? 'wiz-tab flex-1 text-xs font-semibold py-2 px-3 rounded-lg border bg-sky-600 text-white border-sky-500 shadow-xs transition cursor-pointer'
+          : 'wiz-tab flex-1 text-xs font-semibold py-2 px-3 rounded-lg border bg-white dark:bg-panel text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-elevated transition cursor-pointer';
+      });
+
+      document.getElementById('btn-wiz-back').disabled = state.wizardHistory.length <= 1;
+      const body = document.getElementById('flowchart-body');
+
+      if (node.outcome) {
+        body.innerHTML = `
+          <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                Pinpointed Differential Outcome
+              </span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-200">
+                assets.pdf p. ${node.page}
+              </span>
+            </div>
+            <div>
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${node.title}</h4>
+              <p class="text-xs sm:text-sm text-sky-600 dark:text-sky-400 font-medium th-sub">${node.titleTh}</p>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${node.summary}</p>
+            <div class="pt-2 flex flex-wrap items-center gap-2">
+              <button type="button" data-wiz-open-disorder="${node.disorderId}"
+                class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                View Full Disorder Details
+              </button>
+              <button type="button" data-pdf-page="${node.page}" data-pdf-title="${node.title}"
+                class="pdf-open-btn bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                📄 Open PDF Page (${node.page})
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">
+              ${node.stepLabel}
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${node.question}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 th-sub mt-1">${node.questionTh}</p>
+            </div>
+            <div class="space-y-2">
+              ${node.options.map(opt => `
+                <button type="button" data-wiz-next="${opt.next}"
+                  class="wiz-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian/70 hover:bg-sky-500/12 hover:border-sky-500/60 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 flex items-center justify-between gap-3 transition cursor-pointer">
+                  <span>${opt.label}</span>
+                  <span class="text-sky-500 font-bold shrink-0">→</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openFlowchartsModal() {
+      renderFlowchartWizard();
+      const m = document.getElementById('flowcharts-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeFlowchartsModal() {
+      const m = document.getElementById('flowcharts-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderToxSwitcher() {
+      const tabs = document.getElementById('tox-substance-tabs');
+      tabs.innerHTML = SUBSTANCES_TOX.map(sub => {
+        const active = sub.id === state.activeSubstance;
+        return `
+          <button type="button" data-sub-id="${sub.id}"
+            class="tox-sub-btn shrink-0 px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-purple-600 text-white border-purple-500 shadow-xs'
+                : 'bg-white dark:bg-panel text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-elevated'
+            }">
+            ${sub.nameEn.split(' (')[0]}
+          </button>
+        `;
+      }).join('');
+
+      const sub = SUBSTANCES_TOX.find(x => x.id === state.activeSubstance) || SUBSTANCES_TOX[0];
+      const body = document.getElementById('tox-modal-body');
+      body.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">${sub.nameEn}</h4>
+            <p class="text-xs text-purple-600 dark:text-purple-400 font-medium th-sub">${sub.nameTh}</p>
+          </div>
+          <button type="button" data-pdf-page="${sub.page}" data-pdf-title="${sub.nameEn} (Intoxication &amp; Withdrawal)"
+            class="pdf-open-btn inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+            📄 Open ${sub.pageRange}
+          </button>
+        </div>
+
+        <!-- Side-by-Side Intoxication vs Withdrawal -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="rounded-xl border border-amber-500/35 bg-amber-500/8 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+              Intoxication (ภาวะมึนเมา)
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${sub.intoxEn}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 th-sub leading-relaxed">${sub.intoxTh}</p>
+          </div>
+          <div class="rounded-xl border border-rose-500/35 bg-rose-500/8 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+              Withdrawal (อาการขาดยา / ถอนยา)
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${sub.wdEn}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 th-sub leading-relaxed">${sub.wdTh}</p>
+          </div>
+        </div>
+
+        <!-- Substance-Induced Mental Disorders Matrix (Strictly p. 220) -->
+        <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/8 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              Substance-Induced Mental Disorders (Curriculum Matrix p. 220)
+            </span>
+            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300">
+              ${sub.induced.length} / ${MENTAL_INDUCED_DOMAINS.length} domains
+            </span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5">
+            ${MENTAL_INDUCED_DOMAINS.map(dom => {
+              const hit = sub.induced.includes(dom);
+              return `
+                <div class="text-center px-2 py-1.5 rounded-lg border text-[11px] font-semibold ${
+                  hit
+                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-slate-100 dark:bg-obsidian/60 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 line-through'
+                }">
+                  ${hit ? '✓ ' : ''}${dom}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Clinical Pearls / Treatment -->
+        <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian/70 p-3.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          <strong class="text-slate-900 dark:text-white">Clinical Pearl &amp; Management:</strong> ${sub.notes}
+        </div>
+      `;
+    }
+
+    function openToxModal() {
+      renderToxSwitcher();
+      const m = document.getElementById('tox-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeToxModal() {
+      const m = document.getElementById('tox-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openPdfViewer(page, title = 'Curriculum PDF Reference') {
+      const safePage = Math.max(1, Math.min(229, parseInt(page, 10) || 1));
+      state.currentPdfPage = safePage;
+      state.currentPdfTitle = title;
+
+      const fullUrl = `${state.pdfPath}#page=${safePage}`;
+      document.getElementById('pdf-modal-title').textContent = title;
+      document.getElementById('pdf-modal-path').textContent = fullUrl;
+      document.getElementById('pdf-tip-path').textContent = state.pdfPath;
+      document.getElementById('pdf-page-input').value = safePage;
+      document.getElementById('btn-pdf-newtab').href = fullUrl;
+
+      // Force iframe reload when changing hash page in same PDF
+      const iframe = document.getElementById('pdf-iframe');
+      iframe.src = 'about:blank';
+      setTimeout(() => { iframe.src = fullUrl; }, 20);
+
+      const m = document.getElementById('pdf-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePdfViewer() {
+      const m = document.getElementById('pdf-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.getElementById('pdf-iframe').src = 'about:blank';
+    }
+
+    function openPdfSettingsModal() {
+      document.getElementById('pdf-path-input').value = state.pdfPath;
+      const m = document.getElementById('pdf-settings-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePdfSettingsModal() {
+      const m = document.getElementById('pdf-settings-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function downloadFile(content, filename, mime) {
@@ -2774,7 +3918,6 @@
 
     function openExportModal() {
       document.getElementById('print-area').textContent = generateCaseSummary('txt');
-      document.getElementById('copy-feedback').classList.add('opacity-0');
       const modal = document.getElementById('export-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2786,17 +3929,18 @@
       modal.classList.remove('flex');
     }
 
+    let toastTimer = null;
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
     }
 
     /**
      * ============================================================================
-     * 11. EVENT LISTENERS & INITIALIZATION
+     * 11. EVENT LISTENERS & KEYBOARD SHORTCUTS
      * ============================================================================
      */
     function initEvents() {
@@ -2806,31 +3950,29 @@
         applyTheme();
       });
 
-      // TH Subtitles Switch
+      // Thai Subtitles Toggle
       document.getElementById('btn-th-toggle').addEventListener('click', () => {
         state.showThai = !state.showThai;
         applyThaiPreference();
       });
 
-      // Dropdowns: Duration & Frequency
+      // Duration & Frequency Dropdowns
       document.getElementById('duration-select').addEventListener('change', (e) => {
         state.duration = e.target.value;
         renderResultsPanel();
-        if (state.openDisorderId) renderDisorderModalContent(state.openDisorderId);
       });
+
       document.getElementById('frequency-select').addEventListener('change', (e) => {
         state.frequency = e.target.value;
         renderResultsPanel();
-        if (state.openDisorderId) renderDisorderModalContent(state.openDisorderId);
       });
 
-      // Collapsible Flags Drawer
+      // Collapsible Rule-Out Flags Drawer
       document.getElementById('btn-toggle-flags').addEventListener('click', () => {
         state.flagsOpen = !state.flagsOpen;
         renderContextBar();
       });
 
-      // Clinical Flags Checkboxes
       document.getElementById('clinical-flags-grid').addEventListener('change', (e) => {
         if (!e.target.classList.contains('flag-cb')) return;
         const fid = e.target.dataset.flag;
@@ -2839,11 +3981,33 @@
         renderAll();
       });
 
+      // Global Search Input
+      const searchInput = document.getElementById('symptom-search');
+      const clearBtn = document.getElementById('btn-clear-search');
+      const kbdHint = document.getElementById('search-kbd-hint');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        const hasQ = state.searchQuery.length > 0;
+        clearBtn.classList.toggle('hidden', !hasQ);
+        kbdHint.classList.toggle('hidden', hasQ);
+        renderSymptomGroups();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        kbdHint.classList.remove('hidden');
+        renderSymptomGroups();
+        searchInput.focus();
+      });
+
       // Category Tabs
       document.getElementById('category-tabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('.cat-tab');
-        if (!btn) return;
-        state.activeCategory = btn.dataset.cat;
+        const tab = e.target.closest('.cat-tab');
+        if (!tab) return;
+        state.activeCategory = tab.dataset.cat;
         renderCategoryTabs();
         renderSymptomGroups();
       });
@@ -2854,41 +4018,10 @@
         const sid = e.target.dataset.sym;
         if (e.target.checked) state.symptoms.add(sid);
         else state.symptoms.delete(sid);
-        renderSuicideBanner();
-        renderCategoryTabs();
-        renderSymptomGroups();
-        renderResultsPanel();
+        renderAll();
       });
 
-      // Search Bar
-      const searchInput = document.getElementById('symptom-search');
-      const clearBtn = document.getElementById('btn-clear-search');
-      const kbdHint = document.getElementById('search-kbd-hint');
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearBtn.classList.toggle('hidden', !state.searchQuery);
-        kbdHint.classList.toggle('hidden', Boolean(state.searchQuery));
-        renderSymptomGroups();
-      });
-      clearBtn.addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        clearBtn.classList.add('hidden');
-        kbdHint.classList.remove('hidden');
-        renderSymptomGroups();
-        searchInput.focus();
-      });
-
-      // Tier Stat Buttons (quick filter)
-      document.querySelectorAll('.tier-stat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tierFilter;
-          state.resultFilter = state.resultFilter === target ? 'all' : target;
-          renderResultsPanel();
-        });
-      });
-
-      // Result Filter Pills
+      // Result Filter Pills & Tier Stat Cards
       document.getElementById('result-filter-pills').addEventListener('click', (e) => {
         const btn = e.target.closest('.res-filter-btn');
         if (!btn) return;
@@ -2896,8 +4029,23 @@
         renderResultsPanel();
       });
 
-      // Results List: Quick-Add Chips, Compare Checkboxes, and Card Click -> Modal
+      document.querySelectorAll('.tier-stat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tier = btn.dataset.tierFilter;
+          state.resultFilter = state.resultFilter === tier ? 'all' : tier;
+          renderResultsPanel();
+        });
+      });
+
+      // Results List: Quick-Add Chips, PDF Badges, Compare Checkboxes, and Card Click -> Modal
       document.getElementById('results-list').addEventListener('click', (e) => {
+        // 0. PDF Source Badge click
+        const pdfBtn = e.target.closest('.pdf-open-btn');
+        if (pdfBtn) {
+          e.stopPropagation();
+          openPdfViewer(pdfBtn.dataset.pdfPage, pdfBtn.dataset.pdfTitle);
+          return;
+        }
         // 1. Inline hypothesis testing chip
         const quickBtn = e.target.closest('.quick-add-chip');
         if (quickBtn) {
@@ -2916,6 +4064,121 @@
         if (card) {
           openDisorderModal(card.dataset.cardDisorder);
         }
+      });
+
+      // Look-Alike Alerts toggle & PDF links
+      document.getElementById('lookalike-alerts-container').addEventListener('click', (e) => {
+        const pdfBtn = e.target.closest('.pdf-open-btn');
+        if (pdfBtn) {
+          e.stopPropagation();
+          openPdfViewer(pdfBtn.dataset.pdfPage, pdfBtn.dataset.pdfTitle);
+          return;
+        }
+        if (e.target.closest('#btn-toggle-lookalikes')) {
+          state.lookalikeOpen = !state.lookalikeOpen;
+          renderLookalikeAlerts(evaluateDisorders());
+        }
+      });
+
+      // Global delegated click for any .pdf-open-btn inside modals or banners
+      document.body.addEventListener('click', (e) => {
+        const pdfBtn = e.target.closest('.pdf-open-btn');
+        if (!pdfBtn) return;
+        if (e.target.closest('#results-list') || e.target.closest('#lookalike-alerts-container')) return;
+        e.stopPropagation();
+        openPdfViewer(pdfBtn.dataset.pdfPage, pdfBtn.dataset.pdfTitle);
+      });
+
+      // Flowcharts Modal Events
+      document.getElementById('btn-open-flowcharts').addEventListener('click', openFlowchartsModal);
+      document.getElementById('btn-close-flowcharts').addEventListener('click', closeFlowchartsModal);
+      document.getElementById('flowcharts-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'flowcharts-modal') closeFlowchartsModal();
+      });
+      document.querySelectorAll('.wiz-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeWizard = tab.dataset.wiz;
+          state.wizardHistory = [WIZARD_TREES[state.activeWizard].startNode];
+          renderFlowchartWizard();
+        });
+      });
+      document.getElementById('flowchart-body').addEventListener('click', (e) => {
+        const optBtn = e.target.closest('.wiz-opt-btn');
+        if (optBtn) {
+          state.wizardHistory.push(optBtn.dataset.wizNext);
+          renderFlowchartWizard();
+          return;
+        }
+        const openDis = e.target.closest('[data-wiz-open-disorder]');
+        if (openDis) {
+          closeFlowchartsModal();
+          openDisorderModal(openDis.dataset.wizOpenDisorder);
+        }
+      });
+      document.getElementById('btn-wiz-back').addEventListener('click', () => {
+        if (state.wizardHistory.length > 1) {
+          state.wizardHistory.pop();
+          renderFlowchartWizard();
+        }
+      });
+      document.getElementById('btn-wiz-reset').addEventListener('click', () => {
+        state.wizardHistory = [WIZARD_TREES[state.activeWizard].startNode];
+        renderFlowchartWizard();
+      });
+      document.getElementById('btn-wiz-pdf').addEventListener('click', () => {
+        const tree = WIZARD_TREES[state.activeWizard];
+        openPdfViewer(tree.sourcePage, tree.sourceTitle);
+      });
+
+      // Tox / Withdrawal Modal Events
+      document.getElementById('btn-open-tox').addEventListener('click', openToxModal);
+      document.getElementById('btn-close-tox').addEventListener('click', closeToxModal);
+      document.getElementById('btn-close-tox-footer').addEventListener('click', closeToxModal);
+      document.getElementById('tox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'tox-modal') closeToxModal();
+      });
+      document.getElementById('tox-substance-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tox-sub-btn');
+        if (!btn) return;
+        state.activeSubstance = btn.dataset.subId;
+        renderToxSwitcher();
+      });
+
+      // PDF Viewer Modal Events
+      document.getElementById('btn-close-pdf-modal').addEventListener('click', closePdfViewer);
+      document.getElementById('pdf-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'pdf-modal') closePdfViewer();
+      });
+      document.getElementById('btn-pdf-prev').addEventListener('click', () => {
+        openPdfViewer(state.currentPdfPage - 1, state.currentPdfTitle);
+      });
+      document.getElementById('btn-pdf-next').addEventListener('click', () => {
+        openPdfViewer(state.currentPdfPage + 1, state.currentPdfTitle);
+      });
+      document.getElementById('pdf-page-input').addEventListener('change', (e) => {
+        openPdfViewer(e.target.value, state.currentPdfTitle);
+      });
+      document.getElementById('btn-pdf-viewer-change-path').addEventListener('click', openPdfSettingsModal);
+
+      // PDF Settings Modal Events
+      document.getElementById('btn-pdf-settings').addEventListener('click', openPdfSettingsModal);
+      document.getElementById('btn-close-pdf-settings').addEventListener('click', closePdfSettingsModal);
+      document.getElementById('pdf-settings-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'pdf-settings-modal') closePdfSettingsModal();
+      });
+      document.getElementById('btn-pdf-path-default').addEventListener('click', () => {
+        document.getElementById('pdf-path-input').value = 'source/assets.pdf';
+      });
+      document.getElementById('btn-pdf-path-save').addEventListener('click', () => {
+        const val = document.getElementById('pdf-path-input').value.trim() || 'source/assets.pdf';
+        state.pdfPath = val;
+        try { localStorage.setItem('pp_pdf_path', val); } catch (e) {}
+        closePdfSettingsModal();
+        renderAll();
+        if (!document.getElementById('pdf-modal').classList.contains('hidden')) {
+          openPdfViewer(state.currentPdfPage, state.currentPdfTitle);
+        }
+        showToast(`PDF path saved: ${val}`);
       });
 
       document.getElementById('results-list').addEventListener('change', (e) => {
@@ -3064,7 +4327,15 @@
           searchInput.focus();
           searchInput.select();
         } else if (e.key === 'Escape') {
-          if (state.openDisorderId) {
+          if (!document.getElementById('pdf-settings-modal').classList.contains('hidden')) {
+            closePdfSettingsModal();
+          } else if (!document.getElementById('pdf-modal').classList.contains('hidden')) {
+            closePdfViewer();
+          } else if (!document.getElementById('flowcharts-modal').classList.contains('hidden')) {
+            closeFlowchartsModal();
+          } else if (!document.getElementById('tox-modal').classList.contains('hidden')) {
+            closeToxModal();
+          } else if (state.openDisorderId) {
             closeDisorderModal();
           } else if (!document.getElementById('compare-modal').classList.contains('hidden')) {
             closeCompareModal();
@@ -3081,13 +4352,15 @@
       });
     }
 
-    // Boot application with persisted Dark Mode (default ON) and TH Subtitles (default ON)
+    // Boot application with persisted Dark Mode (default ON), TH Subtitles (default ON), and PDF Path
     document.addEventListener('DOMContentLoaded', () => {
       try {
         const savedTheme = localStorage.getItem('pp_theme');
         if (savedTheme === 'light') state.darkMode = false;
         const savedTh = localStorage.getItem('pp_show_th');
         if (savedTh === '0') state.showThai = false;
+        const savedPdf = localStorage.getItem('pp_pdf_path');
+        if (savedPdf) state.pdfPath = savedPdf;
       } catch (e) {}
 
       applyTheme();
